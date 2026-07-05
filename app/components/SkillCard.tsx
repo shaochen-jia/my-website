@@ -162,10 +162,12 @@ export function SkillCard({ idx, num, category, tools }: SkillCardProps) {
       pointer-events: auto;
     }
 
-    /* ── 3-D tilt ── */
-    ${rotations.map(r =>
-      `.${s}-tr-${r.n}:hover ~ .${s}-card { transform: rotateX(${r.x}deg) rotateY(${r.y}deg); transition: transform 125ms ease-in-out, background 320ms ease, border-color 320ms ease; }`
-    ).join('\n    ')}
+    /* ── 3-D tilt (pointer devices only) ── */
+    @media (hover: hover) {
+      ${rotations.map(r =>
+        `.${s}-tr-${r.n}:hover ~ .${s}-card { transform: rotateX(${r.x}deg) rotateY(${r.y}deg); transition: transform 125ms ease-in-out, background 320ms ease, border-color 320ms ease; }`
+      ).join('\n      ')}
+    }
 
     .${s}-wrapper:active { transform: scale(0.98); }
   `;

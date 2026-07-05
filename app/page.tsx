@@ -103,24 +103,92 @@ export default function Home() {
           max-width: 1200px;
           margin: 0 auto;
         }
-
-        /* ── tablet ── */
-        @media (max-width: 960px) {
-          .skills-grid { grid-template-columns: repeat(2, 1fr); }
-          .projects-grid { grid-template-columns: repeat(2, 1fr); }
+        .about-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 80px;
+          max-width: 1200px;
+          margin: 0 auto;
+          align-items: start;
+        }
+        .fact-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0 32px;
         }
 
-        /* ── mobile ── */
+        /* ── nav ── */
+        .site-nav {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 48px;
+        }
+
+        /* ── hero stats ── */
+        .hero-stats {
+          display: flex;
+          align-items: center;
+          margin-top: 56px;
+          flex-wrap: nowrap;
+        }
+        .hero-stat-divider {
+          width: 1px;
+          height: 40px;
+          background: var(--ink-faint);
+          opacity: 0.35;
+          margin: 0 36px;
+          flex-shrink: 0;
+        }
+
+        /* ── footer ── */
+        .site-footer {
+          padding: 28px 80px;
+          border-top: 1px solid #EBEBEB;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        /* ── tablet 960px ── */
+        @media (max-width: 960px) {
+          .section-pad { padding: 80px 48px; }
+          .skills-grid { grid-template-columns: repeat(2, 1fr); }
+          .projects-grid { grid-template-columns: repeat(2, 1fr); }
+          .about-grid { gap: 48px; }
+        }
+
+        /* ── tablet 768px ── */
+        @media (max-width: 768px) {
+          .section-pad { padding: 72px 32px; }
+          .about-grid { grid-template-columns: 1fr; gap: 40px; }
+          .site-nav { gap: 28px; }
+          .site-nav a { font-size: 11px !important; letter-spacing: 0.1em !important; }
+        }
+
+        /* ── mobile 640px ── */
         @media (max-width: 640px) {
-          .section-pad { padding: 72px 20px; }
+          .section-pad { padding: 64px 20px; }
           .skills-grid { grid-template-columns: 1fr; }
           .projects-grid { grid-template-columns: 1fr; }
-          .about-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
-          .fact-grid  { grid-template-columns: 1fr !important; }
+          .about-grid { grid-template-columns: 1fr; gap: 32px; }
+          .fact-grid { grid-template-columns: 1fr; }
+          .hero-stats { flex-direction: column; gap: 20px; align-items: center; margin-top: 40px; }
+          .hero-stat-divider { display: none; }
+          .site-nav { gap: 18px; padding: 16px 0 !important; }
+          .site-nav a { font-size: 10px !important; letter-spacing: 0.07em !important; }
+          .site-footer { padding: 24px 20px; flex-direction: column; gap: 6px; text-align: center; }
+        }
+
+        /* ── small mobile 400px ── */
+        @media (max-width: 400px) {
+          .section-pad { padding: 56px 16px; }
+          .site-nav { gap: 14px; }
+          .site-nav a { letter-spacing: 0.04em !important; }
         }
 
         /* ── skill cards: always show tools on touch/mobile ── */
-        @media (hover: none), (max-width: 640px) {
+        @media (hover: none) {
           .skc0-front, .skc1-front, .skc2-front { display: none !important; }
           .skc0-back,  .skc1-back,  .skc2-back  {
             opacity: 1 !important;
@@ -135,15 +203,14 @@ export default function Home() {
       `}</style>
 
       {/* ── NAV ── */}
-      <nav style={{
+      <nav className="site-nav" style={{
         position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
-        display: "flex", alignItems: "center", justifyContent: "center", gap: "48px",
         padding: "22px 0",
         backdropFilter: "blur(16px)", background: "rgba(255,255,255,0.78)",
         borderBottom: "1px solid rgba(0,0,0,0.05)",
       }}>
         {[["About","#about"],["Skills","#skills"],["Projects","#projects"],["Contact","#contact"]].map(([l,h]) => (
-          <a key={l} href={h} className="link-line"
+          <a key={l} href={h} className="link-line site-nav-link"
             style={{ fontSize: "12px", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--ink-soft)" }}>
             {l}
           </a>
@@ -167,17 +234,17 @@ export default function Home() {
 
           <h1 style={{ lineHeight: 0.92, letterSpacing: "-0.03em" }}>
             <SplitText text="Shaochen" className="font-serif"
-              style={{ fontSize: "clamp(56px,10vw,148px)", display: "block" }}
+              style={{ fontSize: "clamp(48px,10vw,148px)", display: "block" }}
               delay={0.1} stagger={0.07} by="char" />
             <SplitText text="Jia" className="font-serif"
-              style={{ fontSize: "clamp(56px,10vw,148px)", color: "var(--ink-soft)", fontStyle: "italic", display: "block" }}
+              style={{ fontSize: "clamp(48px,10vw,148px)", color: "var(--ink-soft)", fontStyle: "italic", display: "block" }}
               delay={0.55} stagger={0.07} by="char" />
           </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.9, ease: [0.16,1,0.3,1] }}
-            style={{ fontSize: "16px", lineHeight: 1.75, maxWidth: "480px", marginTop: "40px", color: "var(--ink-soft)" }}
+            style={{ fontSize: "clamp(14px,2vw,16px)", lineHeight: 1.75, maxWidth: "480px", marginTop: "40px", color: "var(--ink-soft)", padding: "0 8px" }}
           >
             Translating messy enterprise systems into decisions people can act on.
             <br />BA with a bias toward analysis before automation.
@@ -186,13 +253,13 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.1, ease: [0.16,1,0.3,1] }}
-            style={{ display: "flex", alignItems: "center", marginTop: "56px" }}
+            className="hero-stats"
           >
             {[{ n: "93%", l: "Time reduction" }, { n: "500k+", l: "Records migrated" }, { n: "3×", l: "BA placements" }].map((s, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center" }}>
-                {i > 0 && <div style={{ width: "1px", height: "40px", background: "var(--ink-faint)", opacity: 0.35, margin: "0 36px" }} />}
+                {i > 0 && <div className="hero-stat-divider" />}
                 <div style={{ textAlign: "center" }}>
-                  <p className="font-serif" style={{ fontSize: "clamp(24px,3.5vw,44px)", lineHeight: 1 }}>{s.n}</p>
+                  <p className="font-serif" style={{ fontSize: "clamp(22px,3.5vw,44px)", lineHeight: 1 }}>{s.n}</p>
                   <p style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: "8px", color: "var(--ink-faint)" }}>{s.l}</p>
                 </div>
               </div>
@@ -229,12 +296,12 @@ export default function Home() {
       {/* ── ABOUT ── */}
       <section id="about" className="section-pad">
         <SectionLabel>About</SectionLabel>
-        <div className="about-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", maxWidth: "1200px", margin: "0 auto", alignItems: "start" }}>
+        <div className="about-grid">
 
           {/* Left: name + map */}
           <div>
             <Reveal>
-              <h2 className="font-serif" style={{ fontSize: "clamp(40px,6vw,80px)", lineHeight: 0.92, letterSpacing: "-0.03em", marginBottom: "40px" }}>
+              <h2 className="font-serif" style={{ fontSize: "clamp(36px,6vw,80px)", lineHeight: 0.92, letterSpacing: "-0.03em", marginBottom: "40px" }}>
                 Hi, I&apos;m<br /><em style={{ color: "var(--ink-soft)" }}>Shaochen.</em>
               </h2>
             </Reveal>
@@ -245,17 +312,17 @@ export default function Home() {
 
           {/* Right: bio + facts */}
           <Reveal delay={0.15} style={{ paddingTop: "8px" }}>
-            <p style={{ fontSize: "17px", lineHeight: 1.8, marginBottom: "24px", color: "var(--ink-mid)" }}>
+            <p style={{ fontSize: "clamp(15px,2vw,17px)", lineHeight: 1.8, marginBottom: "24px", color: "var(--ink-mid)" }}>
               I&apos;m a business analyst who cares about the work that happens before any tool gets opened.
               Understanding why a process fails, where requirements break down, and what stakeholders actually need — that&apos;s where I spend most of my energy.
             </p>
-            <p style={{ fontSize: "15px", lineHeight: 1.8, marginBottom: "40px", color: "var(--ink-soft)" }}>
+            <p style={{ fontSize: "clamp(13px,1.8vw,15px)", lineHeight: 1.8, marginBottom: "40px", color: "var(--ink-soft)" }}>
               I&apos;ve worked across enterprise ERP rollouts, product teams, and architecture firms — always as the person connecting what the business wants with what can actually be built.
               Currently completing a Master of IT (Cyber Security) at Monash while looking for my next BA role.
             </p>
-            {/* Row 1: two degrees */}
-            <div className="fact-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 32px" }}>
-              </div>
+
+            {/* Two degrees side by side */}
+            <div className="fact-grid">
               <div style={{ padding: "14px 0", borderTop: "1px solid #EBEBEB" }}>
                 <p style={{ fontSize: "10px", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "6px", color: "var(--ink-faint)" }}>Education</p>
                 <p style={{ fontSize: "13px", color: "var(--ink-mid)", lineHeight: 1.55 }}>
@@ -271,9 +338,10 @@ export default function Home() {
                   <span style={{ color: "var(--ink-soft)" }}>Business Information Systems</span>
                 </p>
                 <p style={{ fontSize: "11px", color: "var(--ink-faint)", marginTop: "4px" }}>Monash University · Feb 2023 – Nov 2025 · WAM: Distinction</p>
-              
+              </div>
             </div>
-            {/* Row 2: location */}
+
+            {/* Location */}
             <div style={{ padding: "14px 0", borderTop: "1px solid #EBEBEB" }}>
               <p style={{ fontSize: "10px", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: "4px", color: "var(--ink-faint)" }}>Location</p>
               <p style={{ fontSize: "13px", color: "var(--ink-mid)" }}>Melbourne, Australia</p>
@@ -315,10 +383,10 @@ export default function Home() {
                   </div>
                   {p.href && <span style={{ fontSize: "16px", color: "var(--ink-faint)" }}>↗</span>}
                 </div>
-                <h3 className="font-serif" style={{ fontSize: "22px", letterSpacing: "-0.015em", lineHeight: 1.1, marginBottom: "14px" }}>{p.title}</h3>
+                <h3 className="font-serif" style={{ fontSize: "clamp(18px,2.2vw,22px)", letterSpacing: "-0.015em", lineHeight: 1.1, marginBottom: "14px" }}>{p.title}</h3>
                 <p style={{ fontSize: "14px", lineHeight: 1.7, marginBottom: "24px", color: "var(--ink-soft)", flex: 1 }}>{p.desc}</p>
                 {p.stats.length > 0 && (
-                  <div style={{ display: "flex", gap: "24px", marginBottom: "20px", paddingTop: "16px", borderTop: "1px solid #EBEBEB" }}>
+                  <div style={{ display: "flex", gap: "24px", marginBottom: "20px", paddingTop: "16px", borderTop: "1px solid #EBEBEB", flexWrap: "wrap" }}>
                     {p.stats.map(s => (
                       <div key={s.l}>
                         <p className="font-serif" style={{ fontSize: "22px" }}>{s.n}</p>
@@ -347,16 +415,16 @@ export default function Home() {
       <section id="contact" className="section-pad" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", background: "var(--bone-dark)" }}>
         <Reveal><p style={{ fontSize: "11px", letterSpacing: "0.28em", textTransform: "uppercase", color: "var(--ink-faint)", marginBottom: "32px" }}>Contact</p></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="font-serif" style={{ fontSize: "clamp(40px,7vw,96px)", lineHeight: 0.92, letterSpacing: "-0.03em", marginBottom: "40px" }}>Let&apos;s talk.</h2>
+          <h2 className="font-serif" style={{ fontSize: "clamp(36px,7vw,96px)", lineHeight: 0.92, letterSpacing: "-0.03em", marginBottom: "40px" }}>Let&apos;s talk.</h2>
         </Reveal>
         <Reveal delay={0.2}>
-          <p style={{ fontSize: "16px", lineHeight: 1.75, maxWidth: "420px", marginBottom: "48px", color: "var(--ink-soft)" }}>
+          <p style={{ fontSize: "clamp(14px,2vw,16px)", lineHeight: 1.75, maxWidth: "420px", marginBottom: "48px", color: "var(--ink-soft)", padding: "0 8px" }}>
             Open to BA roles, graduate programs, and interesting problems. Drop me a line — I reply promptly.
           </p>
         </Reveal>
         <Reveal delay={0.3}>
           <a href="mailto:kevjia476@gmail.com" style={{
-            display: "inline-block", fontSize: "14px", letterSpacing: "0.1em", textTransform: "uppercase",
+            display: "inline-block", fontSize: "clamp(12px,1.5vw,14px)", letterSpacing: "0.1em", textTransform: "uppercase",
             padding: "16px 32px", borderRadius: "999px", border: "1px solid var(--ink)", color: "var(--ink)",
             transition: "all 0.4s ease", textDecoration: "none",
           }}
@@ -376,7 +444,7 @@ export default function Home() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{ padding: "28px 80px", borderTop: "1px solid #EBEBEB", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <footer className="site-footer">
         <p className="font-serif" style={{ fontSize: "18px" }}>Shaochen Jia</p>
         <p style={{ fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--ink-faint)" }}>© {new Date().getFullYear()} · All Rights Reserved</p>
       </footer>
