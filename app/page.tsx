@@ -36,6 +36,10 @@ const PROJECTS = [
     tags: ["Next.js 16", "Framer Motion", "Tailwind v4", "TypeScript"],
     stats: [{ n: "3D", l: "CSS tilt cards" }, { n: "2", l: "City pins" }],
     desc: "Designed and built this portfolio from scratch — editorial typography, staggered Framer Motion animations, CSS-only 3D tilt skill cards, interactive Asia-Pacific map, and scroll-stacking cards. Deployed on Vercel.",
+    bullets: [
+      "Content Security Policy (CSP) — restricts script, image and font origins to a strict allowlist; blocks iframe embedding and object injection",
+      "HTTP security headers — X-Frame-Options (clickjacking), X-Content-Type-Options (MIME sniffing), Referrer-Policy (URL leakage), Permissions-Policy (camera / mic / geolocation), HSTS (force HTTPS for 2 years)",
+    ],
     href: null,
   },
   {
@@ -384,7 +388,17 @@ export default function Home() {
                   {p.href && <span style={{ fontSize: "16px", color: "var(--ink-faint)" }}>↗</span>}
                 </div>
                 <h3 className="font-serif" style={{ fontSize: "clamp(18px,2.2vw,22px)", letterSpacing: "-0.015em", lineHeight: 1.1, marginBottom: "14px" }}>{p.title}</h3>
-                <p style={{ fontSize: "14px", lineHeight: 1.7, marginBottom: "24px", color: "var(--ink-soft)", flex: 1 }}>{p.desc}</p>
+                <p style={{ fontSize: "14px", lineHeight: 1.7, marginBottom: "bullets" in p && p.bullets ? "16px" : "24px", color: "var(--ink-soft)", flex: "bullets" in p && p.bullets ? "none" : 1 }}>{p.desc}</p>
+                {"bullets" in p && p.bullets && (
+                  <ul style={{ margin: "0 0 24px", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "8px", flex: 1 }}>
+                    {(p.bullets as string[]).map((b, bi) => (
+                      <li key={bi} style={{ display: "flex", gap: "10px", fontSize: "13px", lineHeight: 1.6, color: "var(--ink-soft)" }}>
+                        <span style={{ color: "var(--ink-faint)", flexShrink: 0, marginTop: "1px" }}>—</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {p.stats.length > 0 && (
                   <div style={{ display: "flex", gap: "24px", marginBottom: "20px", paddingTop: "16px", borderTop: "1px solid #EBEBEB", flexWrap: "wrap" }}>
                     {p.stats.map(s => (
