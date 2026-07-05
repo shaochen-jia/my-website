@@ -75,6 +75,7 @@ export function MapWidget() {
           border: 1px solid #E4E0DA;
           overflow: hidden;
           position: relative;
+          isolation: isolate;
         }
         .mw-inner {
           position: absolute;
