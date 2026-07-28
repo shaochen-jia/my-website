@@ -32,6 +32,18 @@ const PROJECTS = [
     href: "/work/order-reporting",
   },
   {
+    title: "Moodle Downloader", type: "Open Source Product", org: "github.com/shaochen-jia",
+    tags: ["Python", "Playwright", "Reverse Engineering", "PyInstaller"],
+    stats: [{ n: "3h", l: "Auto-sync" }, { n: "13", l: "Folders per unit" }, { n: "0", l: "Passwords stored" }],
+    desc: "A Windows app that files every lecture slide, tutorial sheet and assignment brief published on Moodle into UNIT / Week 01–12 folders, then keeps them current by itself — built for students with no technical background: one download, no install.",
+    bullets: [
+      "Reverse-engineered Monash's custom course format — a breadth-first crawler resolves deeply nested week sub-sections to the correct folder, and Moodle's own AJAX course API removes any manual configuration",
+      "Credential-free security model — login runs in a real browser through university SSO and MFA, so the tool never handles a password; session cookies persist locally for silent headless re-authentication",
+      "Incremental manifest sync makes every run idempotent — late-released solutions arrive automatically, nothing downloads twice, and deleted files self-heal",
+    ],
+    href: "/work/moodle-downloader",
+  },
+  {
     title: "Personal Portfolio Website", type: "Personal Project", org: "jiashaochen.com",
     tags: ["Next.js 16", "Framer Motion", "Tailwind v4", "TypeScript"],
     stats: [{ n: "3D", l: "CSS tilt cards" }, { n: "2", l: "City pins" }],
@@ -418,7 +430,11 @@ export default function Home() {
             );
             return (
               <Reveal key={i} delay={i * 0.1}>
-                {p.href ? <Link href={p.href} style={{ display: "block", height: "100%" }}>{inner}</Link> : inner}
+                {p.href
+                  ? p.href.startsWith("http")
+                    ? <a href={p.href} target="_blank" rel="noopener noreferrer" style={{ display: "block", height: "100%" }}>{inner}</a>
+                    : <Link href={p.href} style={{ display: "block", height: "100%" }}>{inner}</Link>
+                  : inner}
               </Reveal>
             );
           })}
