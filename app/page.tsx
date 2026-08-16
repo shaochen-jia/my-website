@@ -33,13 +33,14 @@ const PROJECTS = [
   },
   {
     title: "Moodle Downloader", type: "Open Source Product", org: "github.com/shaochen-jia",
-    tags: ["Python", "Playwright", "Reverse Engineering", "PyInstaller"],
+    tags: ["Python", "Playwright", "Reverse Engineering", "PyInstaller", "LLM APIs"],
     stats: [{ n: "3h", l: "Auto-sync" }, { n: "13", l: "Folders per unit" }, { n: "0", l: "Passwords stored" }],
-    desc: "A Windows app that files every lecture slide, tutorial sheet and assignment brief published on Moodle into UNIT / Week 01–12 folders, then keeps them current by itself — built for students with no technical background: one download, no install.",
+    desc: "A Windows app that files every lecture slide, tutorial sheet and assignment brief published on Moodle into UNIT / Week 01–12 folders, then keeps them current by itself — and turns each lecture recording into a readable transcript. Built for students with no technical background: one download, no install.",
     bullets: [
       "Reverse-engineered Monash's custom course format — a breadth-first crawler resolves deeply nested week sub-sections to the correct folder, and Moodle's own AJAX course API removes any manual configuration",
       "Credential-free security model — login runs in a real browser through university SSO and MFA, so the tool never handles a password; session cookies persist locally for silent headless re-authentication",
       "Incremental manifest sync makes every run idempotent — late-released solutions arrive automatically, nothing downloads twice, and deleted files self-heal",
+      "Lecture recordings become searchable text — captions are pulled from Panopto and YouTube however staff published the video, with optional bring-your-own-key AI summaries and an explicit reason logged whenever a recording must be skipped",
     ],
     href: "/work/moodle-downloader",
   },
@@ -225,7 +226,7 @@ export default function Home() {
         backdropFilter: "blur(16px)", background: "rgba(255,255,255,0.78)",
         borderBottom: "1px solid rgba(0,0,0,0.05)",
       }}>
-        {[["About","#about"],["Skills","#skills"],["Projects","#projects"],["Contact","#contact"]].map(([l,h]) => (
+        {[["About","#about"],["Skills","#skills"],["Projects","#projects"],["Writing","/writing"],["Contact","#contact"]].map(([l,h]) => (
           <a key={l} href={h} className="link-line site-nav-link"
             style={{ fontSize: "12px", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--ink-soft)" }}>
             {l}
