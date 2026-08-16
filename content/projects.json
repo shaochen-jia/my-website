@@ -1,0 +1,117 @@
+[
+  {
+    "id": "order-reporting",
+    "title": "Order Reporting Automation",
+    "type": "Case Study",
+    "org": "Global Fortune 500 Enterprise",
+    "tags": [
+      "Power Automate",
+      "Dataverse",
+      "Office Script"
+    ],
+    "stats": [
+      {
+        "n": "93%",
+        "l": "Time saved"
+      },
+      {
+        "n": "500k+",
+        "l": "Records"
+      },
+      {
+        "n": "30s",
+        "l": "Per report"
+      }
+    ],
+    "desc": "Automated enterprise order reporting across four related Dataverse tables — encoding complex PK/FK resolution and business logic to remove manual data lookup entirely.",
+    "bullets": [],
+    "href": "/work/order-reporting"
+  },
+  {
+    "id": "moodle-downloader",
+    "title": "Moodle Downloader",
+    "type": "Open Source Product",
+    "org": "github.com/shaochen-jia",
+    "tags": [
+      "Python",
+      "Playwright",
+      "Reverse Engineering",
+      "PyInstaller",
+      "LLM APIs"
+    ],
+    "stats": [
+      {
+        "n": "3h",
+        "l": "Auto-sync"
+      },
+      {
+        "n": "13",
+        "l": "Folders per unit"
+      },
+      {
+        "n": "0",
+        "l": "Passwords stored"
+      }
+    ],
+    "desc": "A Windows app that files every lecture slide, tutorial sheet and assignment brief published on Moodle into UNIT / Week 01–12 folders, then keeps them current by itself — and turns each lecture recording into a readable transcript. Built for students with no technical background: one download, no install.",
+    "bullets": [
+      "Reverse-engineered Monash's custom course format — a breadth-first crawler resolves deeply nested week sub-sections to the correct folder, and Moodle's own AJAX course API removes any manual configuration",
+      "Credential-free security model — login runs in a real browser through university SSO and MFA, so the tool never handles a password; session cookies persist locally for silent headless re-authentication",
+      "Incremental manifest sync makes every run idempotent — late-released solutions arrive automatically, nothing downloads twice, and deleted files self-heal",
+      "Lecture recordings become searchable text — captions are pulled from Panopto and YouTube however staff published the video, with optional bring-your-own-key AI summaries and an explicit reason logged whenever a recording must be skipped"
+    ],
+    "href": "/work/moodle-downloader"
+  },
+  {
+    "id": "personal-portfolio-website",
+    "title": "Personal Portfolio Website",
+    "type": "Personal Project",
+    "org": "jiashaochen.com",
+    "tags": [
+      "Next.js 16",
+      "Framer Motion",
+      "Tailwind v4",
+      "TypeScript"
+    ],
+    "stats": [
+      {
+        "n": "3D",
+        "l": "CSS tilt cards"
+      },
+      {
+        "n": "2",
+        "l": "City pins"
+      }
+    ],
+    "desc": "Designed and built this portfolio from scratch — editorial typography, staggered Framer Motion animations, CSS-only 3D tilt skill cards, interactive Asia-Pacific map, and scroll-stacking cards. Deployed on Vercel.",
+    "bullets": [
+      "Content Security Policy (CSP) — restricts script, image and font origins to a strict allowlist; blocks iframe embedding and object injection",
+      "HTTP security headers — X-Frame-Options (clickjacking), X-Content-Type-Options (MIME sniffing), Referrer-Policy (URL leakage), Permissions-Policy (camera / mic / geolocation), HSTS (force HTTPS for 2 years)"
+    ],
+    "href": null
+  },
+  {
+    "id": "campus-stress-tracking-system",
+    "title": "Campus Stress Tracking System",
+    "type": "Agile Project",
+    "org": "Monash University",
+    "tags": [
+      "Jira",
+      "Scrum",
+      "PMBOK 7"
+    ],
+    "stats": [
+      {
+        "n": "4",
+        "l": "Sprints"
+      },
+      {
+        "n": "8",
+        "l": "Epics"
+      }
+    ],
+    "desc": "Led Agile delivery of a student stress tracking pilot — managing a 4-sprint roadmap with full traceability from user needs to sprint allocation using MoSCoW prioritisation.",
+    "bullets": [],
+    "href": null
+  }
+]
