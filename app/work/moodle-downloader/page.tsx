@@ -86,7 +86,7 @@ export default function CaseStudy() {
       <Rail sections={SECTIONS} />
 
       <main style={{ fontFamily: "'DM Sans', sans-serif", background: "#FAF9F7" }}>
-        <Header right="Open Source · 2026" />
+        <Header right="Open Source · 2026" cta={{ label: "Get the app", href: "/moodle-downloader" }} />
 
         <Hero
           kicker="Independent product — design, build & release — Jul 2026 →"

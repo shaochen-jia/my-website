@@ -444,7 +444,11 @@ export function Takeaways({
 
 /* ─── hero, header, footer ────────────────────────────────────────────────── */
 
-export function Header({ right }: { right: string }) {
+/** `cta` is how a case study points at the thing itself — a reader convinced
+ *  halfway down should not have to go back to the index to find the product. */
+export function Header({
+  right, cta,
+}: { right: string; cta?: { label: string; href: string } }) {
   return (
     <header className="cx-head" style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
@@ -455,6 +459,14 @@ export function Header({ right }: { right: string }) {
       <Link href="/" style={{ ...metaStyle(T.soft), textDecoration: "none" }}>&larr;&nbsp; Index</Link>
       <span className="cx-head-mid" style={metaStyle(T.faint)}>Case Study</span>
       <span style={{ display: "flex", alignItems: "baseline", gap: 22 }}>
+        {cta && (
+          <Link href={cta.href} style={{
+            ...metaStyle(T.strong), textDecoration: "none",
+            borderBottom: `1px solid ${T.strong}`, paddingBottom: 2,
+          }}>
+            {cta.label}
+          </Link>
+        )}
         <Link href="/writing" style={{ ...metaStyle(T.soft), textDecoration: "none" }}>Writing</Link>
         <span style={monoStyle(T.faint)}>{right}</span>
       </span>
