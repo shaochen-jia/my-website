@@ -1,12 +1,19 @@
 "use client";
 import { useEffect, useRef } from "react";
+import type { Lang } from "../../lib/i18n";
 
-const CITIES = [
-  { label: "Shanghai",  sub: "CHINA",     lat:  31.23, lng: 121.47 },
-  { label: "Melbourne", sub: "AUSTRALIA", lat: -37.81, lng: 144.96 },
-];
+const CITIES = {
+  en: [
+    { label: "Shanghai",  sub: "CHINA",     lat:  31.23, lng: 121.47 },
+    { label: "Melbourne", sub: "AUSTRALIA", lat: -37.81, lng: 144.96 },
+  ],
+  zh: [
+    { label: "上海",   sub: "中国",     lat:  31.23, lng: 121.47 },
+    { label: "墨尔本", sub: "澳大利亚", lat: -37.81, lng: 144.96 },
+  ],
+} as const;
 
-export function MapWidget() {
+export function MapWidget({ lang = "en" }: { lang?: Lang }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const mapRef  = useRef<HTMLDivElement>(null);
   const initRef = useRef(false);
@@ -54,7 +61,7 @@ export function MapWidget() {
         iconAnchor: [4, 4],
       });
 
-      CITIES.forEach(({ label, sub, lat, lng }) => {
+      CITIES[lang].forEach(({ label, sub, lat, lng }) => {
         L.marker([lat, lng], { icon: dotIcon })
           .addTo(map)
           .bindTooltip(
@@ -63,7 +70,7 @@ export function MapWidget() {
           );
       });
     });
-  }, []);
+  }, [lang]);
 
   return (
     <>

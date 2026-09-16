@@ -62,27 +62,11 @@ export function Window({
 
 /* ── the sync log, running ─────────────────────────────────────────────── */
 
-const LOG: [string, string][] = [
-  ["dim", "waking up — scheduled run"],
-  ["dim", "restoring saved session…"],
-  ["ok", "signed in, no prompt needed"],
-  ["dim", "FIT5163 — crawling sections"],
-  ["add", "Week 08/Cryptanalysis.pdf"],
-  ["add", "Week 08/Tutorial 8 solutions.pdf"],
-  ["dim", "3 recordings found"],
-  ["add", "Week 08/Transcripts/Attacks.docx"],
-  ["warn", "Zoom recording — no captions, named in note"],
-  ["dim", "FIT5234 — crawling sections"],
-  ["add", "Week 08/Applied 2 — BIS Design.pdf"],
-  ["dim", "writing week notes…"],
-  ["ok", "done — 4 new files, 1 transcript"],
-];
-
 const LOG_COLOR: Record<string, string> = {
   dim: D.faint, ok: D.strong, add: D.body, warn: D.soft,
 };
 
-export function SyncLog() {
+export function SyncLog({ lines }: { lines: [string, string][] }) {
   const ref = useRef<HTMLDivElement>(null);
   // No inset margin here, unlike the rest of the page: this window is the hero
   // visual, so it has to be already running the moment any of it is on screen.
@@ -93,13 +77,13 @@ export function SyncLog() {
     if (!inView) return;
     // Paced so it reads as a machine working, not a teleprompter. It runs once
     // and then sits on the final state — a loop would pull the eye forever.
-    const t = setInterval(() => setN((v) => (v >= LOG.length ? v : v + 1)), 420);
+    const t = setInterval(() => setN((v) => (v >= lines.length ? v : v + 1)), 420);
     return () => clearInterval(t);
-  }, [inView]);
+  }, [inView, lines.length]);
 
   return (
     <div ref={ref} style={{ padding: "18px 18px 22px", minHeight: 292 }}>
-      {LOG.slice(0, n).map(([kind, text], i) => (
+      {lines.slice(0, n).map(([kind, text], i) => (
         <motion.div
           key={i}
           initial={{ opacity: 0, x: -6 }}
@@ -116,7 +100,7 @@ export function SyncLog() {
           <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{text}</span>
         </motion.div>
       ))}
-      {n < LOG.length && (
+      {n < lines.length && (
         <motion.span
           animate={{ opacity: [1, 0.15, 1] }}
           transition={{ duration: 1, repeat: Infinity }}
@@ -150,7 +134,7 @@ const TREE: Node[] = [
   { depth: 1, name: "FIT5234", kind: "dir" },
 ];
 
-export function FolderTree() {
+export function FolderTree({ madeForYou }: { madeForYou: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-70px" });
   return (
@@ -181,7 +165,7 @@ export function FolderTree() {
             <span style={{
               fontFamily: MONO, fontSize: 10, color: T.faint,
               border: `1px solid ${T.rule}`, padding: "0 5px", borderRadius: 2,
-            }}>made for you</span>
+            }}>{madeForYou}</span>
           )}
         </motion.div>
       ))}
@@ -191,11 +175,16 @@ export function FolderTree() {
 
 /* ── a recording becoming text ─────────────────────────────────────────── */
 
-export function RecordingToText() {
+export function RecordingToText({
+  clipTitle, arrow, docPath, transcript, splitByChar = false,
+}: {
+  clipTitle: string; arrow: string; docPath: string; transcript: string;
+  /** Chinese has no spaces to break on, so the reveal walks characters. */
+  splitByChar?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-  const words =
-    "So the key idea with a substitution cipher is that every letter maps to exactly one other letter, which means the frequency profile survives — and that is precisely what makes it breakable.";
+  const units = splitByChar ? Array.from(transcript) : transcript.split(" ");
   return (
     <div ref={ref} style={{ display: "grid", gap: 14 }}>
       <div style={{
@@ -213,7 +202,7 @@ export function RecordingToText() {
           }} />
         </span>
         <span style={{ fontFamily: MONO, fontSize: 12, color: T.soft }}>
-          Lecture 8 — Substitution ciphers
+          {clipTitle}
         </span>
         <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: 11, color: T.faint }}>
           47:12
@@ -226,7 +215,7 @@ export function RecordingToText() {
         transition={{ duration: 0.5, delay: 0.4 }}
         style={{ textAlign: "center", fontFamily: MONO, fontSize: 11, color: T.faint }}
       >
-        captions → text
+        {arrow}
       </motion.div>
 
       <div style={{
@@ -234,17 +223,17 @@ export function RecordingToText() {
         minHeight: 118,
       }}>
         <div style={{ fontFamily: MONO, fontSize: 10.5, color: T.faint, marginBottom: 10 }}>
-          Week 08 / Transcripts / Substitution ciphers.docx
+          {docPath}
         </div>
         <p style={{ fontSize: 14.5, lineHeight: 1.7, color: T.body }}>
-          {words.split(" ").map((w, i) => (
+          {units.map((w, i) => (
             <motion.span
               key={i}
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.25, delay: 0.7 + i * 0.028 }}
+              transition={{ duration: 0.25, delay: 0.7 + i * (splitByChar ? 0.016 : 0.028) }}
             >
-              {w}{" "}
+              {w}{splitByChar ? "" : " "}
             </motion.span>
           ))}
         </p>
@@ -256,12 +245,19 @@ export function RecordingToText() {
 /* ── download button ───────────────────────────────────────────────────── */
 
 /** GitHub keeps `releases/latest/download/<asset>` pointed at the newest
- *  release, so shipping a new version never means editing this page. */
+ *  release, so shipping a new version never means editing this page.
+ *
+ *  The repository is `Moodle-Agent`; the built asset is still published as
+ *  `MoodleDownloader.exe`. That mismatch is deliberate here — this path is
+ *  whatever the release actually contains, not what the product is called,
+ *  and guessing the tidier name would 404 the only button on the page. */
 export const DOWNLOAD =
-  "https://github.com/shaochen-jia/Moodle-Downloader/releases/latest/download/MoodleDownloader.exe";
-export const REPO = "https://github.com/shaochen-jia/Moodle-Downloader";
+  "https://github.com/shaochen-jia/Moodle-Agent/releases/latest/download/MoodleDownloader.exe";
+export const REPO = "https://github.com/shaochen-jia/Moodle-Agent";
 
-export function Download({ tone = "ink", sub = true }: { tone?: "ink" | "paper"; sub?: boolean }) {
+export function Download({
+  label, subLabel, tone = "ink", sub = true,
+}: { label: string; subLabel: string; tone?: "ink" | "paper"; sub?: boolean }) {
   const onInk = tone === "ink";
   return (
     <div>
@@ -281,14 +277,14 @@ export function Download({ tone = "ink", sub = true }: { tone?: "ink" | "paper";
           <path d="M7.5 1v9m0 0L3.8 6.3M7.5 10l3.7-3.7M1 12.5v1A1.5 1.5 0 0 0 2.5 15h10a1.5 1.5 0 0 0 1.5-1.5v-1"
                 stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        Download for Windows
+        {label}
       </motion.a>
       {sub && (
         <p style={{
           fontFamily: MONO, fontSize: 11.5, marginTop: 14,
           color: onInk ? D.faint : T.faint, lineHeight: 1.7,
         }}>
-          Free and open source · 75 MB · nothing to install
+          {subLabel}
         </p>
       )}
     </div>

@@ -1,8 +1,8 @@
 "use client";
 
-import { Article, Title } from "../../_design/article";
-import { Blocks } from "../../_design/render";
-import type { Post } from "../../../content/schema";
+import { Article, Title } from "../../../_design/article";
+import { Blocks } from "../../../_design/render";
+import type { Post } from "../../../../content/schema";
 
 export default function PostView({ post }: { post: Post }) {
   return (

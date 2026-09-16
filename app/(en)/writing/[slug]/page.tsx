@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getPost, getPublishedPosts } from "../../../lib/content";
+import { getPost, getPublishedPosts } from "../../../../lib/content";
 import PostView from "./view";
 
 /** One route replaces the three hand-written post files. Adding an article is

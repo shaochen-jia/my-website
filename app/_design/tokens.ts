@@ -62,8 +62,13 @@ export const TYPE = {
 } as const;
 
 /** Numbers are sans, never the display serif — a serif figure reads as
- *  ornament. The serif carries the page's voice; the sans carries the data's. */
-export const SANS = "'DM Sans', sans-serif";
+ *  ornament. The serif carries the page's voice; the sans carries the data's.
+ *
+ *  Noto sits behind DM Sans rather than replacing it: DM Sans has no CJK
+ *  glyphs and Noto Sans SC has no opinion about Latin, so the fallback order
+ *  is what keeps an English page looking untouched while a Chinese one gets a
+ *  real typeface instead of whatever the OS picks. */
+export const SANS = "'DM Sans', 'Noto Sans SC', sans-serif";
 export const MONO =
   "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace";
 
@@ -81,3 +86,14 @@ export const monoStyle = (c: string): React.CSSProperties => ({
   letterSpacing: "-0.01em",
   color: c,
 });
+
+/**
+ * Display italic, per language.
+ *
+ * CJK has no true italic: asked for one, the browser shears the glyphs, and a
+ * sheared 宸 reads as a rendering fault rather than as emphasis. The display
+ * pairs lose the slant in Chinese and keep the tonal shift — the lighter ink —
+ * which was doing most of the work anyway.
+ */
+export const displayItalic = (lang: "en" | "zh"): "italic" | "normal" =>
+  lang === "zh" ? "normal" : "italic";

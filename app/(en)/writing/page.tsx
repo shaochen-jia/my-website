@@ -1,4 +1,4 @@
-import { getPublishedPosts } from "../../lib/content";
+import { getPublishedPosts } from "../../../lib/content";
 import WritingIndex from "./index-view";
 
 export const metadata = {

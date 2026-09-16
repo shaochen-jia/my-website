@@ -39,18 +39,36 @@ export type Post = {
   body: Block[];
 };
 
-export type Project = {
-  id: string;
+/**
+ * The translatable half of a project.
+ *
+ * `tags` and `href` are absent on purpose: tags are product names, which do
+ * not get translated, and the route is shared — the language prefix is added
+ * at render time rather than stored twice, so a renamed page cannot end up
+ * correct in one language and broken in the other.
+ */
+export type ProjectText = {
   title: string;
   type: string;
   org: string;
-  tags: string[];
   stats: { n: string; l: string }[];
   desc: string;
   bullets: string[];
+};
+
+export type Project = ProjectText & {
+  id: string;
+  tags: string[];
   /** Internal route, or null for a project with no case study. */
   href: string | null;
+  /** Falls back to the English fields when absent. */
+  zh?: ProjectText;
 };
+
+/** The project as one language wants to read it. */
+export function localiseProject(p: Project, lang: "en" | "zh"): Project {
+  return lang === "zh" && p.zh ? { ...p, ...p.zh } : p;
+}
 
 /** Everything the admin can write, in one envelope. */
 export type Content = {

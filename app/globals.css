@@ -17,7 +17,7 @@ html { scroll-behavior: smooth; }
 body {
   background-color: var(--bone);
   color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'Noto Sans SC', sans-serif;
   font-weight: 300;
   overflow-x: hidden;
 }
@@ -46,7 +46,15 @@ body::after {
   opacity: 1;
 }
 
-.font-serif { font-family: 'DM Serif Display', serif; }
+.font-serif { font-family: 'DM Serif Display', 'Noto Serif SC', serif; }
+
+/* Chinese has no word spaces to absorb tracking, so the uppercase-and-widely-
+   letterspaced labels that read as quiet in Latin read as broken in CJK. The
+   type scale stays identical; only the tracking is pulled back. */
+[data-lang="zh"] .font-serif { font-weight: 500; }
+
+[data-lang="zh"] .site-nav-link,
+[data-lang="zh"] .lang-toggle { letter-spacing: 0.06em; }
 
 /* Animated underline */
 .link-line {

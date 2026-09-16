@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { LANG_TOGGLE_CSS, LangToggle } from "../components/LangToggle";
+import { copy } from "../../content/copy";
+import { href, type Lang } from "../../lib/i18n";
 import {
   D, INK, MONO, PAPER, SANS, T, TYPE, Tone,
-  metaStyle, monoStyle, surface, tone,
+  displayItalic, metaStyle, monoStyle, surface, tone,
 } from "./tokens";
 
 /* ─── page chrome ─────────────────────────────────────────────────────────── */
@@ -13,8 +16,25 @@ import {
 export const CASE_CSS = `
   .cx-pad      { padding: clamp(80px, 11vw, 168px) clamp(20px, 8vw, 132px); }
   .cx-pad-tight{ padding: clamp(56px, 7vw, 104px) clamp(20px, 8vw, 132px); }
-  .cx-head     { padding: 16px clamp(20px, 8vw, 132px); }
   .cx-foot     { padding: 40px clamp(20px, 8vw, 132px); }
+
+  /* The header is a three-track grid, not a space-between flex row: with
+     flex, the middle label sits between two items of unequal width and so
+     lands wherever they leave it — visibly off-centre. Equal 1fr side tracks
+     put it on the page's true centre line regardless of what flanks it.
+     Every cell centres on the cross axis too, so an 11px letterspaced label
+     and a 12.5px mono string share one optical baseline. */
+  .cx-head     { padding: 14px clamp(20px, 8vw, 132px); display: grid;
+                 grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 20px; }
+  /* Columns are named rather than left to auto-placement: the middle label is
+     hidden below 860px, and an auto-placed right group would then slide into
+     the track it vacated instead of staying on the right edge. */
+  .cx-head-l   { grid-column: 1; justify-self: start; }
+  .cx-head-mid { grid-column: 2; justify-self: center; text-align: center; }
+  .cx-head-r   { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 20px; }
+  .cx-head a, .cx-head span { line-height: 1; }
+
+  ${LANG_TOGGLE_CSS}
 
   /* An editorial page is asymmetric: text sits in a narrow measure on the
      left and the right stays open. Equal halves read as a spec sheet. */
@@ -44,6 +64,13 @@ export const CASE_CSS = `
     .cx-split, .cx-split-r { gap: 40px; }
     .cx-foot { flex-direction: column; align-items: flex-start; gap: 18px; }
     .cx-head-mid { display: none; }
+  }
+  /* Below this the engagement dateline is the first thing worth losing — the
+     back link and the language switch both have to stay reachable. */
+  @media (max-width: 640px) {
+    .cx-head { padding-left: 20px; padding-right: 20px; column-gap: 12px; }
+    .cx-head-r { gap: 14px; }
+    .cx-head-meta { display: none; }
   }
 `;
 
@@ -444,41 +471,56 @@ export function Takeaways({
 
 /* ─── hero, header, footer ────────────────────────────────────────────────── */
 
-/** `cta` is how a case study points at the thing itself — a reader convinced
- *  halfway down should not have to go back to the index to find the product. */
+/**
+ * `cta` is how a case study points at the thing itself — a reader convinced
+ * halfway down should not have to go back to the index to find the product.
+ *
+ * There is deliberately no Writing link here. Writing is a section of the
+ * site's front door, not a sibling of the case study you are currently in;
+ * repeating it in every sub-page header made the nav look like a global menu
+ * that the rest of the page then failed to honour.
+ */
 export function Header({
-  right, cta,
-}: { right: string; cta?: { label: string; href: string } }) {
+  right, cta, lang = "en",
+}: { right: string; cta?: { label: string; href: string }; lang?: Lang }) {
+  const c = copy(lang).site;
   return (
     <header className="cx-head" style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
-      display: "flex", alignItems: "center", justifyContent: "space-between",
       backdropFilter: "blur(14px)", background: "rgba(250,249,247,0.82)",
       borderBottom: `1px solid ${T.rule}`,
     }}>
-      <Link href="/" style={{ ...metaStyle(T.soft), textDecoration: "none" }}>&larr;&nbsp; Index</Link>
-      <span className="cx-head-mid" style={metaStyle(T.faint)}>Case Study</span>
-      <span style={{ display: "flex", alignItems: "baseline", gap: 22 }}>
+      <Link
+        href={href(lang, "/")}
+        className="cx-head-l"
+        style={{ ...metaStyle(T.soft), textDecoration: "none" }}
+      >
+        &larr;&nbsp; {c.chrome.index}
+      </Link>
+
+      <span className="cx-head-mid" style={metaStyle(T.faint)}>{c.chrome.caseStudy}</span>
+
+      <span className="cx-head-r">
         {cta && (
-          <Link href={cta.href} style={{
+          <Link href={href(lang, cta.href)} style={{
             ...metaStyle(T.strong), textDecoration: "none",
-            borderBottom: `1px solid ${T.strong}`, paddingBottom: 2,
+            borderBottom: `1px solid ${T.strong}`, paddingBottom: 3,
           }}>
             {cta.label}
           </Link>
         )}
-        <Link href="/writing" style={{ ...metaStyle(T.soft), textDecoration: "none" }}>Writing</Link>
-        <span style={monoStyle(T.faint)}>{right}</span>
+        <span className="cx-head-meta" style={monoStyle(T.faint)}>{right}</span>
+        <LangToggle lang={lang} />
       </span>
     </header>
   );
 }
 
 export function Hero({
-  kicker, title, italic, lead, stack, children,
+  kicker, title, italic, lead, stack, lang = "en", children,
 }: {
   kicker: string; title: string; italic: string; lead: string;
-  stack: string[]; children?: React.ReactNode;
+  stack: string[]; lang?: Lang; children?: React.ReactNode;
 }) {
   return (
     <section
@@ -510,7 +552,7 @@ export function Hero({
         }}
       >
         {title}<br />
-        <em style={{ color: D.faint }}>{italic}</em>
+        <em style={{ color: D.faint, fontStyle: displayItalic(lang) }}>{italic}</em>
       </motion.h1>
 
       <motion.p
@@ -535,20 +577,22 @@ export function Hero({
   );
 }
 
-export function Footer() {
+export function Footer({ lang = "en" }: { lang?: Lang }) {
+  const c = copy(lang).site;
   return (
     <footer className="cx-foot" style={{
       borderTop: `1px solid ${T.rule}`, background: PAPER,
       display: "flex", alignItems: "center", justifyContent: "space-between",
     }}>
-      <Link href="/" className="font-serif" style={{ fontSize: 21, color: INK, textDecoration: "none" }}>
-        Shaochen Jia
+      <Link href={href(lang, "/")} className="font-serif"
+            style={{ fontSize: 21, color: INK, textDecoration: "none" }}>
+        {c.name}
       </Link>
       <div style={{ display: "flex", gap: 30, flexWrap: "wrap" }}>
         {[
-          ["Email", "mailto:kevjia476@gmail.com"],
-          ["LinkedIn", "https://www.linkedin.com/in/shaochen-jia-394b04311/"],
-          ["GitHub", "https://github.com/shaochen-jia"],
+          [c.foot.email, "mailto:kevjia476@gmail.com"],
+          [c.foot.linkedin, "https://www.linkedin.com/in/shaochen-jia-394b04311/"],
+          [c.foot.github, "https://github.com/shaochen-jia"],
         ].map(([l, h]) => (
           <a key={l} href={h} target={h.startsWith("http") ? "_blank" : undefined}
              rel="noopener noreferrer" style={{ ...metaStyle(T.soft), textDecoration: "none" }}>
@@ -561,4 +605,4 @@ export function Footer() {
 }
 
 export { MONO, SANS, TYPE, T, D, INK, PAPER, metaStyle, monoStyle, tone };
-export type { Tone };
+export type { Tone, Lang };

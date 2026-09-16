@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ARTICLE_CSS, Footer } from "../_design/article";
-import { PAPER, SANS, T, metaStyle, monoStyle } from "../_design/tokens";
-import type { Post } from "../../content/schema";
+import { ARTICLE_CSS, Footer } from "../../_design/article";
+import { PAPER, SANS, T, metaStyle, monoStyle } from "../../_design/tokens";
+import type { Post } from "../../../content/schema";
 
 export default function WritingIndex({ posts }: { posts: Post[] }) {
   return (
@@ -13,7 +13,6 @@ export default function WritingIndex({ posts }: { posts: Post[] }) {
       <main style={{ fontFamily: SANS, background: PAPER, minHeight: "100vh" }}>
         <header className="ax-head" style={{
           position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
-          display: "flex", alignItems: "center", justifyContent: "space-between",
           backdropFilter: "blur(14px)", background: "rgba(250,249,247,0.82)",
           borderBottom: `1px solid ${T.rule}`,
         }}>
