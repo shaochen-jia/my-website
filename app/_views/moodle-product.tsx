@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { D, INK, MONO, PAPER, SANS, T, metaStyle, monoStyle } from "../_design/tokens";
 import { LANG_TOGGLE_CSS, LangToggle } from "../components/LangToggle";
 import { copy } from "../../content/copy";
-import { href, type Lang } from "../../lib/i18n";
+import { home, type Lang } from "../../lib/i18n";
 import {
   Download, FolderTree, REPO, RecordingToText, SyncLog, Window,
 } from "./product-parts";
@@ -110,10 +109,10 @@ export default function ProductPage({ lang }: { lang: Lang }) {
         }}>
           <span style={{ ...metaStyle(D.strong) }}>{c.productName}</span>
           <span className="p-head-r">
-            <Link href={href(lang, "/work/moodle-downloader")} className="p-head-case"
-                  style={{ ...metaStyle(D.soft), textDecoration: "none" }}>
+            <a href={home(lang, "moodle")} className="p-head-case"
+               style={{ ...metaStyle(D.soft), textDecoration: "none" }}>
               {c.nav.caseStudy}
-            </Link>
+            </a>
             <a href={REPO} target="_blank" rel="noopener noreferrer"
                style={{ ...metaStyle(D.soft), textDecoration: "none" }}>{c.nav.github}</a>
             <LangToggle lang={lang} tone="ink" />
@@ -348,13 +347,13 @@ export default function ProductPage({ lang }: { lang: Lang }) {
             borderTop: `1px solid ${D.rule}`, display: "flex",
             justifyContent: "space-between", flexWrap: "wrap", gap: 18, textAlign: "left",
           }}>
-            <Link href={href(lang, "/")} style={{ ...metaStyle(D.soft), textDecoration: "none" }}>
+            <a href={home(lang)} style={{ ...metaStyle(D.soft), textDecoration: "none" }}>
               {site.name}
-            </Link>
+            </a>
             <span style={{ display: "flex", gap: 26, flexWrap: "wrap" }}>
-              <Link href={href(lang, "/work/moodle-downloader")} style={{ ...metaStyle(D.soft), textDecoration: "none" }}>
+              <a href={home(lang, "moodle")} style={{ ...metaStyle(D.soft), textDecoration: "none" }}>
                 {c.cta.howBuilt}
-              </Link>
+              </a>
               <a href={REPO} target="_blank" rel="noopener noreferrer"
                  style={{ ...metaStyle(D.soft), textDecoration: "none" }}>{c.cta.source}</a>
             </span>

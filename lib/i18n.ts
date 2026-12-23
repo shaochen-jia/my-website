@@ -48,6 +48,14 @@ export function href(lang: Lang, path: string): string {
   return lang === "zh" ? (path === "/" ? ZH_PREFIX : `${ZH_PREFIX}${path}`) : path;
 }
 
+/**
+ * A page inside the main site. That site is one document with its pages behind
+ * the hash, so these are plain links rather than client-side navigations.
+ */
+export function home(lang: Lang, page = ""): string {
+  return `${href(lang, "/")}${page ? `#${page}` : ""}`;
+}
+
 /** `alternates` for `metadata`, so each page declares its counterpart. */
 export function alternates(lang: Lang, path: string) {
   return {

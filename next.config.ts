@@ -2,23 +2,21 @@ import type { NextConfig } from "next";
 
 // ── External origins this site actually loads from ───────────────────────────
 // Update this list if you add new third-party services.
-const CARTO_TILES  = "https://*.basemaps.cartocdn.com";
-const UNPKG        = "https://unpkg.com";
 const GOOGLE_FONTS_CSS  = "https://fonts.googleapis.com";
 const GOOGLE_FONTS_WOFF = "https://fonts.gstatic.com";
 
 const ContentSecurityPolicy = `
   default-src   'self';
 
-  script-src    'self' 'unsafe-inline' 'unsafe-eval' ${UNPKG};
+  script-src    'self' 'unsafe-inline' 'unsafe-eval';
 
-  style-src     'self' 'unsafe-inline' ${UNPKG} ${GOOGLE_FONTS_CSS};
+  style-src     'self' 'unsafe-inline' ${GOOGLE_FONTS_CSS};
 
   font-src      'self' ${GOOGLE_FONTS_WOFF};
 
-  img-src       'self' data: blob: ${CARTO_TILES};
+  img-src       'self' data: blob:;
 
-  connect-src   'self' ${CARTO_TILES};
+  connect-src   'self';
 
   frame-src     'none';
 
@@ -60,7 +58,23 @@ const securityHeaders = [
   { key: "Content-Security-Policy",   value: ContentSecurityPolicy },
 ];
 
+// Addresses from the previous site, which are on résumés and in search results.
+const moved: [string, string][] = [
+  ["/work/order-reporting", "order"],
+  ["/work/moodle-downloader", "moodle"],
+  ["/writing", "writing"],
+  ["/writing/your-agent-probably-isnt-an-agent", "agent-or-not"],
+  ["/writing/what-one-lecture-recording-costs", "lecture-cost"],
+  ["/writing/a-failure-state-nobody-could-reach", "dead-state"],
+];
+
 const nextConfig: NextConfig = {
+  async redirects() {
+    return moved.flatMap(([source, page]) => [
+      { source, destination: `/#${page}`, permanent: false },
+      { source: `/zh${source}`, destination: `/zh#${page}`, permanent: false },
+    ]);
+  },
   async headers() {
     return [
       {
