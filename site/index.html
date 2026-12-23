@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>
 /* Phones and tablets get their own settings (public/site/mobile.js). A computer never does, however narrow its window.
-   While MOBILE_LIVE is false only addresses with ?test use them. */
-const MOBILE_LIVE=false,MOB=(MOBILE_LIVE||/[?&]test\b/.test(location.search))&&(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+   Add ?test to the address on a phone to see its speed and try the other tiers. */
+const MOB=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 if(MOB){document.documentElement.classList.add('mob');document.querySelector('link[media=print]').remove();document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="/site/inter-tight.woff2" as="font" type="font/woff2" crossorigin>'+(location.hash.length>1?'':'<link rel="preload" href="/site/still/home-0.webp" as="image">'))}
 </script>
 <style>@font-face{font-family:"Inter Tight";src:url(/site/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
