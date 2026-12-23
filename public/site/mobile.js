@@ -51,7 +51,8 @@ function spark(){
   go();bench=Math.min(go(),go());
   if(FORCE===undefined){if(bench>90){phase='off';fall(0);return}if(bench>26&&tier>1)fall(1)}
   phase='on';texts();if(view==='home'){letter(idx,scenes[idx]);letters=letters.filter(i=>i!==idx)}else relayout();
-  grace=12;ready=true;info.glass=info.glass||performance.now();root.classList.add('glass')}
+  grace=12;ready=true;info.glass=info.glass||performance.now();const on=view!=='home'&&spots[active];if(on&&on.el)on.el.classList.add('live'); /* its picture steps aside */
+  root.classList.add('glass')}
 function fall(t){tier=t;store('tier',t);levels();
   if(t===0){P=null;ready=false;root.classList.remove('glass');put(cv,'visibility','hidden');put(cv,'display','none');document.querySelectorAll('.spot.live').forEach(e=>e.classList.remove('live'))}else size()}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();P=null;ready=false;tex.length=0;phase='lost';root.classList.remove('glass');put(cv,'visibility','hidden')});

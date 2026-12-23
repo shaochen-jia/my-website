@@ -129,7 +129,7 @@ body.leaving #inner>*{opacity:0}
 #stills{position:absolute;inset:0;transition:opacity .3s}#stills img{position:absolute;left:0;top:0;height:auto;will-change:transform,opacity}
 .glass #stills{opacity:0}
 .mob .spot img{position:absolute;left:50%;top:50%;width:calc(var(--s)*100%);height:auto;transform:translate(-50%,-50%);transition:opacity .22s}
-.mob .spot.live img,.glass .end .spot img,.glass .head .spot img{opacity:0}
+.glass .spot.live img,.glass .end .spot img,.glass .head .spot img{opacity:0}
 .hst{position:absolute;z-index:2;height:auto;pointer-events:none;transition:opacity .3s}.glass .hst{opacity:0}
 #toast{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom,0px));z-index:9;transform:translateX(-50%);padding:12px 22px;border-radius:99px;background:#1d1d1f;color:#fff;font-size:16px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none}
 #toast.on{animation:toast 2.2s both}@keyframes toast{0%{opacity:0}8%,82%{opacity:1}100%{opacity:0}}
