@@ -119,3 +119,30 @@ body.leaving #inner>*{opacity:0}
  .prose{font-size:18px}.prose li{padding-left:44px}.quad{grid-template-columns:1fr}.quad .h:empty{display:none}.head .spot{width:180px;right:0}
 }
 .metab{display:none;gap:3px;padding:30px var(--pad) 0;font-size:16px}.metab dd:first-child{font-weight:600;font-size:18px}.metab dd+dd{color:var(--mut)}
+
+/* ---- phones and tablets (html.mob is set by the script in site/index.html, never on a computer) */
+.mob,.mob body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important;-webkit-tap-highlight-color:transparent}
+.mob #probe,.mob #home>section,.mob .in,.mob .hero,.mob .merge .stick{height:var(--vh,100vh)}
+.mob #home>#h-work{height:calc(var(--vh,100vh)*4)}
+.mob .end{min-height:min(calc(var(--vh,100vh) - 80px),760px)}
+.mob .links a,.mob .back,.mob .cap a{touch-action:manipulation}
+#stills{position:absolute;inset:0;transition:opacity .3s}#stills img{position:absolute;left:0;top:0;height:auto;will-change:transform,opacity}
+.glass #stills{opacity:0}
+.mob .spot img{position:absolute;left:50%;top:50%;width:calc(var(--s)*100%);height:auto;transform:translate(-50%,-50%);transition:opacity .22s}
+.mob .spot.live img,.glass .end .spot img,.glass .head .spot img{opacity:0}
+.hst{position:absolute;z-index:2;height:auto;pointer-events:none;transition:opacity .3s}.glass .hst{opacity:0}
+#toast{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom,0px));z-index:9;transform:translateX(-50%);padding:12px 22px;border-radius:99px;background:#1d1d1f;color:#fff;font-size:16px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none}
+#toast.on{animation:toast 2.2s both}@keyframes toast{0%{opacity:0}8%,82%{opacity:1}100%{opacity:0}}
+#panel{position:fixed;left:8px;top:60px;z-index:9;border:0;border-radius:14px;padding:10px 14px;background:#1d1d1fd9;color:#fff;font:500 12px/1.55 system-ui,sans-serif;text-align:left;white-space:pre-line}
+.mob nav a,.mob nav button{white-space:nowrap}
+@media (max-width:380px){.mob nav{gap:13px;padding:0 18px}.mob nav .me{font-size:15px}.mob nav a,.mob #lang{font-size:13px}.mob nav .me{font-size:15px}}
+@media (max-width:760px){.mob .hero .big{top:max(17vh,116px)!important}}
+@media (max-width:760px) and (max-height:560px){.mob .cap{bottom:26px}.mob .hero .cap{bottom:22px}.mob .cap p{font-size:15px}.mob .cap a{margin-top:6px}}
+/* a phone on its side */
+@media (min-width:480px) and (max-height:480px){
+ .mob .p .big{font-size:min(20vw,44vh);top:64px!important;transform:none!important}.mob .cap,.mob .hero .cap{bottom:26px}.mob .cap h2{font-size:19px}.mob .cap p,.mob .hero .cap p{font-size:14px;margin-top:2px}.mob .cap a{margin-top:4px;font-size:15px}
+ .mob .hero .cap h1{font-size:21px;margin-top:6px}.mob .hero .cap .tag{font-size:12px;padding:3px 11px}.mob .hero .meta{display:none}.mob .metab{display:grid}
+ .mob #h-top .big{font-size:min(15vw,38vh);top:46%}.mob #h-top .say{bottom:5vh}
+ .mob .state{font-size:26px;bottom:7vh}.mob #h-contact .say{bottom:4vh}.mob #h-contact h2{font-size:32px}.mob .links{margin:8px 0 10px;font-size:16px}.mob .edu{font-size:12px}
+ .mob .back{top:68px}.mob .hero.r .back{left:var(--pad)}
+}

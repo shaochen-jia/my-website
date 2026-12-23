@@ -255,6 +255,19 @@ export const DOWNLOAD =
   "https://github.com/shaochen-jia/Moodle-Agent/releases/latest/download/MoodleDownloader.exe";
 export const REPO = "https://github.com/shaochen-jia/Moodle-Agent";
 
+/** The app is a Windows program. On a phone, and inside WeChat, the file cannot
+ *  be used (or even downloaded), so copy the address for later instead. */
+async function onPhone(e: React.MouseEvent) {
+  if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+  e.preventDefault();
+  const zh = location.pathname.startsWith("/zh");
+  const url = location.origin + location.pathname;
+  const ok = await navigator.clipboard?.writeText(url).then(() => true, () => false);
+  alert(zh
+    ? `这是 Windows 软件，请在电脑上下载。\n${ok ? "本页链接已复制" : url}`
+    : `This is a Windows app. Please download it on a computer.\n${ok ? "Page link copied" : url}`);
+}
+
 export function Download({
   label, subLabel, tone = "ink", sub = true,
 }: { label: string; subLabel: string; tone?: "ink" | "paper"; sub?: boolean }) {
@@ -263,6 +276,7 @@ export function Download({
     <div>
       <motion.a
         href={DOWNLOAD}
+        onClick={onPhone}
         whileHover={{ y: -2 }}
         transition={{ duration: 0.25 }}
         style={{

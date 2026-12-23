@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {{META}}
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>
+/* Phones and tablets get their own settings (public/site/mobile.js). A computer never does, however narrow its window.
+   While MOBILE_LIVE is false only addresses with ?test use them. */
+const MOBILE_LIVE=false,MOB=(MOBILE_LIVE||/[?&]test\b/.test(location.search))&&(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
+if(MOB){document.documentElement.classList.add('mob');document.querySelector('link[media=print]').remove();document.head.insertAdjacentHTML('beforeend','<link rel="preload" href="/site/inter-tight.woff2" as="font" type="font/woff2" crossorigin>'+(location.hash.length>1?'':'<link rel="preload" href="/site/still/home-0.webp" as="image">'))}
+</script>
 <style>@font-face{font-family:"Inter Tight";src:url(/site/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
 <link href="/site/inner.css" rel="stylesheet">
 <style>
@@ -20,7 +26,7 @@ body.en [data-zh],body:not(.en) [data-en]{display:none!important}
 <body class="{{BODY}}">
 <script>
 /* English lives at / and Chinese at /zh. A first visit to / from a Chinese browser opens in Chinese; the toggle is remembered. */
-(()=>{let c=null;try{c=localStorage.getItem('lang')}catch{}if(location.pathname==='/'&&(c==='zh'||(!c&&/^zh/i.test(navigator.language)))){document.body.classList.remove('en');document.documentElement.lang='zh-CN';history.replaceState(null,'','/zh'+location.hash)}})();
+(()=>{let c=null;try{c=localStorage.getItem('lang')}catch{}if(location.pathname==='/'&&(c==='zh'||(!c&&/^zh/i.test(navigator.language)))){document.body.classList.remove('en');document.documentElement.lang='zh-CN';history.replaceState(null,'','/zh'+location.search+location.hash)}})();
 </script>
 <style>
 #stage{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:clip}
@@ -28,7 +34,7 @@ body.en [data-zh],body:not(.en) [data-en]{display:none!important}
 nav{position:fixed;inset:0 0 auto;height:52px;z-index:3;display:flex;align-items:center;gap:26px;padding:0 var(--pad);background:#fff;font-size:14px}
 nav a{text-decoration:none}nav .me{margin-right:auto;font-weight:600;font-size:17px}
 #lang{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:8px 0}
-#home>section{position:relative;height:100vh;height:100svh}#home>#h-work{height:500vh;height:500svh}
+#home>section{position:relative;height:100vh;height:100svh}#home>#h-work{height:400vh;height:400svh}
 .in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .big{position:absolute;font-weight:600;letter-spacing:-.045em;line-height:1;white-space:nowrap}
 #h-top .big{left:0;right:0;text-align:center;top:50%;transform:translateY(-58%);font-size:min(19vw,62vh)}
@@ -74,13 +80,11 @@ nav a{text-decoration:none}nav .me{margin-right:auto;font-weight:600;font-size:1
 <div class="panel" data-c="#08080b,#1c2b66,#3b1d52"></div>
 <div class="panel" data-c="#eef3ff,#c3d8ff,#e6d9ff"></div>
 <div class="panel" data-c="#fff3e8,#ffd3bd,#ffd0e2"></div>
-<div class="panel" data-c="#effaf0,#c5efd6,#e3f0b4"></div>
 <div class="panel" data-c="#f5f0ff,#dccbff,#c9e4ff"></div>
 <article class="p dark"><div class="big">≥98%</div><div class="cap"><h2><span data-zh>企业数据与 AI Agent POC</span><span data-en>Enterprise data and AI agent POC</span></h2><p><span data-zh>任务调度成功率。两周验证通过验收，转为正式项目。</span><span data-en>Task scheduling success. A two-week trial that became a full project.</span></p><a href="#agent-poc"><span data-zh>看怎么做的</span><span data-en>See how</span></a></div></article>
 <article class="p r"><div class="big">90%+</div><div class="cap"><h2><span data-zh>订单到开票自动化</span><span data-en>Order-to-invoice automation</span></h2><p><span data-zh>四张表并成一次输入，5 分钟以上降到约 30 秒。</span><span data-en>Four tables, one input. Over 5 minutes became about 30 seconds.</span></p><a href="#order"><span data-zh>看怎么做的</span><span data-en>See how</span></a></div></article>
 <article class="p"><div class="big">7.89%</div><div class="cap"><h2><span data-zh>家庭记忆产品</span><span data-en>Family memory app</span></h2><p><span data-zh>两个产品方向上线后，付费转化率从 5.24% 升到这里。</span><span data-en>Paid conversion after two proposed features shipped, up from 5.24%.</span></p><a href="#family"><span data-zh>看怎么做的</span><span data-en>See how</span></a></div></article>
-<article class="p r"><div class="big">3h</div><div class="cap"><h2>Moodle Agent</h2><p><span data-zh>每 3 小时，课件自己下载、归类、变成可检索的文本。</span><span data-en>Every 3 hours, course files collect, sort and turn into searchable text.</span></p><a href="#moodle"><span data-zh>看怎么做的</span><span data-en>See how</span></a></div></article>
-<article class="p"><div class="big">160+</div><div class="cap"><h2><span data-zh>建筑事务所网站</span><span data-en>Architecture studio website</span></h2><p><span data-zh>160 多个测试用例，陪它从第一次访谈走到上线。</span><span data-en>Over 160 test cases, from the first interview to launch day.</span></p><a href="#studio"><span data-zh>看怎么做的</span><span data-en>See how</span></a></div></article>
+<article class="p r"><div class="big">160+</div><div class="cap"><h2><span data-zh>建筑事务所网站</span><span data-en>Architecture studio website</span></h2><p><span data-zh>160 多个测试用例，陪它从第一次访谈走到上线。</span><span data-en>Over 160 test cases, from the first interview to launch day.</span></p><a href="#studio"><span data-zh>看怎么做的</span><span data-en>See how</span></a></div></article>
 </div></section>
 
 <style>
@@ -183,7 +187,7 @@ void main(){
 <script>
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=document.getElementById('gl'),gl=cv.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'high-performance'});
 const $=q=>document.querySelector(q),ins=['#h-top','#h-say','#h-work','#h-contact'].map(q=>$(q+' .in')),arts=[...document.querySelectorAll('#home .p')],panels=[...document.querySelectorAll('#home .panel')];
-const scenes=[ins[0],ins[1],...arts,ins[3]]; /* 0 name, 1 statement, 2-6 projects, 7 contact */
+const scenes=[ins[0],ins[1],...arts,ins[3]]; /* 0 name, 1 statement, 2-5 internships, 6 contact */
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const cols=panels.map(p=>{const c=p.dataset.c.split(',');['a','b','c'].forEach((k,i)=>p.style.setProperty('--'+k,c[i]));return c.map(hex)});
 
@@ -208,36 +212,39 @@ const GONE=[0,0,0,0,0,0,-.15,0],pieces=(f,t)=>{const q=typeof f.q==='function'?f
 const extra=(f,t)=>{const o=f.more?f.more(t):{},d=o.discs||[],g=o.ring||[0,0,0,.3,-.15],m=f.mat||{};return[...[0,1,2].flatMap(i=>d[i]||[0,0,0,0,0,-.15]),...g,m.frost||0,m.film??1,...(m.tint||[0,0,0]),f.arc??1,f.sway??1]};
 const reach=(pp,ss,ex)=>{let r=0;for(let i=0;i<12;i++)if(ss[i*4+3]>0)r=Math.max(r,Math.hypot(pp[i*3],pp[i*3+1],pp[i*3+2])+Math.hypot(ss[i*4],ss[i*4+1],ss[i*4+2])+ss[i*4+3]);
   for(let i=0;i<3;i++){const d=ex.slice(i*6,i*6+6);if(d[5]>0)r=Math.max(r,Math.hypot(d[0],d[1],d[2])+Math.hypot(d[3],d[4])+d[5])}const g=ex.slice(18,23);return g[4]>0?Math.max(r,Math.hypot(g[0],g[1],g[2])+g[3]+g[4]):r};
-const seq=['ring','beads','net','slabs','bars','links','tiles','drop'].map(n=>F[n]);
+const seq=['ring','beads','net','slabs','bars','tiles','drop'].map(n=>F[n]);
+/* the glass beside a giant number: words on the right push it left. A short number lets it come closer */
+const beside=(right,near)=>{const a=W/H;if(MOB&&H<600)return W<760&&a<1?[0,0,Math.min(a*.66,mix(.27,.4,cl((H-460)/140)))]:[a*(right?-1:1)*.52,.02,Math.min(a*.3,.5)];return W<760?[0,-.02,Math.min(a*.66,.4)]:[a*(right?-1:1)*(near?.28:.5),.06,Math.min(a*.34,.56)]};
 const place=i=>{const m=W<760,a=W/H;
  if(i==0)return O;
- if(i==1)return[0,.42,m?a*.6:.36];
- if(i==7)return[0,m?.3:.36,m?a*.6:.44];
- if(m)return[0,-.02,Math.min(a*.66,.4)];
- return[a*(i%2?-1:1)*(i==5?.28:.5),.06,Math.min(a*.34,.56)]};
+ if(i==1)return[0,MOB&&H<480?.26:.42,m?Math.min(a*.6,MOB?.38:9):MOB&&H<480?.3:.36];
+ if(i==6)return[0,m?.3:.36,m?Math.min(a*.6,MOB?.38:9):MOB&&H<480?.36:.44];
+ return beside(i%2===1)};
 let O=[0,.09,.34],W=innerWidth,H=innerHeight,side=1,dpr=1,U={},tex=[],P,top0=[],anc=[];
-const REACH=1.56,LV=[.7,.85,1,1.25,1.5,1.8];
+const REACH=1.56;let LV=[.7,.85,1,1.25,1.5,1.8];
 /* sharpness: climbs while frames are on time, steps back once if they are not, and never sinks for good */
 const gov=(start,top)=>{const o={i:start,reset(){o.i=start;o.top=top;o.n=o.bad=o.ok=0},see(late){o.n++;if(late)o.bad++;if(o.bad>=5){if(o.i>0){o.top=Math.max(0,o.i-1);o.i--}o.n=o.bad=o.ok=0}else if(o.n>=50){if(o.bad<2){if(o.i<o.top)o.i++;if(++o.ok>=12){o.ok=0;o.top=Math.min(top,o.top+1)}}else o.ok=0;o.n=o.bad=0}}};o.reset();return o};
-const rest=gov(3,4),moving=gov(2,3);let sharp=1.25;
-function size(){W=document.documentElement.clientWidth;H=$('#probe').offsetHeight;dpr=devicePixelRatio||1;
+let rest=gov(3,4),moving=gov(2,3),sharp=1.25;
+/* canvas pixels per layout pixel. On phones the layout box stays smaller than the screen, or the browser may crop it */
+const CF=MOB?1.5:1;
+function size(){W=document.documentElement.clientWidth;if(MOB)PH.measure();H=$('#probe').offsetHeight;dpr=devicePixelRatio||1;
   /* the canvas is only as big as the glass, so every pixel it has goes into the glass */
-  const big=Math.max(...[1,2,3,4,5,6,7].map(i=>place(i)[2]),O[2])*REACH*H*dpr;side=Math.ceil(Math.min(big*LV[LV.length-1],2048));if(gl&&cv.width!==side)cv.width=cv.height=side;cv.style.width=cv.style.height=side+'px';
+  const big=Math.max(...[1,2,3,4,5,6].map(i=>place(i)[2]),O[2])*REACH*H*dpr;side=Math.ceil(Math.min(big*LV[LV.length-1],2048));if(gl&&cv.width!==side)cv.width=cv.height=side;cv.style.width=cv.style.height=side/CF+'px';
   rest.reset();moving.reset();
-  top0=[[0,H],[H,H],[2*H,5*H],[7*H,H]];
-  anc=[0,1,2,3,4,5,6,7].map(i=>i*H)}
+  top0=[[0,H],[H,H],[2*H,4*H],[6*H,H]];
+  anc=[0,1,2,3,4,5,6].map(i=>i*H)}
 /* where a sticky screen sits right now, without asking the browser to lay out */
 const stick=(i,y)=>{const[a,h]=top0[i],d=a-y;return d>0?d:Math.min(0,d+h-H)};
 /* draw a screen's giant lettering into a texture, so the glass can bend it */
-function letter(i,s){const c=document.createElement('canvas');const z=Math.min(2,Math.max(1.5,dpr));c.width=W*z;c.height=H*z;const x=c.getContext('2d'),b=s.querySelector('.big');x.fillRect(0,0,c.width,c.height);x.scale(z,z);x.fillStyle='#fff';
+function letter(i,s){const c=document.createElement('canvas');const z=MOB?1.5:Math.min(2,Math.max(1.5,dpr)),b=s.querySelector('.big'),none=MOB&&!b;c.width=none?8:W*z;c.height=none?8:H*z;const x=c.getContext('2d');x.fillRect(0,0,c.width,c.height);x.scale(z,z);x.fillStyle='#fff';
   if(b){const keep=s.style.transform;s.style.transform='none';const r=document.createRange();r.selectNodeContents(b);const t=r.getBoundingClientRect(),o=s.getBoundingClientRect(),g=getComputedStyle(b);x.font=`${g.fontWeight} ${g.fontSize} ${g.fontFamily}`;if('letterSpacing'in x)x.letterSpacing=g.letterSpacing;x.textBaseline='alphabetic';const m=x.measureText(b.textContent),fs=parseFloat(g.fontSize);
    const asc=m.fontBoundingBoxAscent||fs*.95,des=m.fontBoundingBoxDescent||fs*.25,y=(t.top+t.bottom)/2-o.top+(asc-des)/2;
    b.childNodes.forEach(n=>{r.selectNodeContents(n);const z=r.getBoundingClientRect();if(n.nodeType===3)x.fillText(n.data,z.left-o.left,y);
     else O=[((z.left+z.right-parseFloat(g.letterSpacing))/2-o.left)/H*2-W/H,1-(y-fs*.265)/H*2,fs*.56/(.915*H/2)]});s.style.transform=keep}
-  tex[i]=tex[i]||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
+  if(!P)return;tex[i]=tex[i]||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
   for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)}
 let homeStale=false;
-function texts(){if(view!=='home'){homeStale=true;return}homeStale=false;scenes.forEach((s,i)=>letter(i,s))}
+function texts(){if(MOB)return PH.texts();if(view!=='home'){homeStale=true;return}homeStale=false;scenes.forEach((s,i)=>letter(i,s))}
 const mix=(a,b,t)=>a+(b-a)*t,cl=t=>Math.max(0,Math.min(1,t)),ez=t=>t*t*(3-2*t),ez5=t=>t*t*t*(t*(t*6-15)+10);
 let view='home',mx=0,my=0,sx=0,sy=0,shown=0,T=0,last=0,beat=16.7,queued=false;
 const put=(e,k,v)=>{const id=e.__k||(e.__k={});if(id[k]!==v){id[k]=v;e.style[k]=v}};
@@ -248,10 +255,10 @@ function homeState(dt){
   if(still)lit=1;else if(Math.abs(sp-1)>.9)lit=0;else if(idx===1&&Math.abs(sp-1)<.3)lit=Math.min(1,lit+dt/1.5);
   words.forEach(w=>w.forEach((e,i)=>put(e,'opacity',mix(.13,1,cl((lit*1.2-i/w.length)*6)).toFixed(2))));
   /* one card stays put: colours cross-fade, words glide out and in */
-  const pr=Math.max(0,Math.min(4,shown-2)),pi=Math.min(3,Math.floor(pr)),pf=pr-pi,cf=ez(pf);
+  const pr=Math.max(0,Math.min(3,shown-2)),pi=Math.min(2,Math.floor(pr)),pf=pr-pi,cf=ez(pf);
   panels.forEach((e,i)=>put(e,'opacity',(i===pi?1:i===pi+1?Math.max(cf,.001):.001).toFixed(3)));
   const pos=arts.map((e,i)=>{const d=pr-i,a=ez(cl(1-Math.abs(d)*2.1)),o=-Math.sign(d)*ez(cl(Math.abs(d)*1.6))*H*.16;put(e,'transform',`translate3d(0,${o.toFixed(1)}px,0)`);put(e,'opacity',Math.max(a,.001).toFixed(3));put(e,'pointerEvents',a<.5?'none':'auto');return[o,a]});
-  const st=[0,1,2,3].map(i=>stick(i,y)),where=i=>i==0?[st[0],1]:i==1?[st[1],0]:i==7?[st[3],0]:[st[2]+pos[i-2][0],pos[i-2][1]];
+  const st=[0,1,2,3].map(i=>stick(i,y)),where=i=>i==0?[st[0],1]:i==1?[st[1],0]:i==6?[st[3],0]:[st[2]+pos[i-2][0],pos[i-2][1]];
   const j=Math.min(Math.floor(shown),seq.length-2),raw=cl(shown-j),m=ez5(raw),A=seq[j],B=seq[j+1],pa=place(j),pb=place(j+1),burst=Math.sin(m*Math.PI);
   const pp=[],ss=[],aa=[],qa=pieces(A,T),qb=pieces(B,T),ea=extra(A,T),eb=extra(B,T);let far=0;for(let i=0;i<12;i++){const u=qa[i],v=qb[i],n=ez(cl(raw*1.45-Math.min(i,8)/8*.45)),e=1+Math.sin(n*Math.PI)*.4,a=u.map((z,c)=>mix(z,v[c],n));pp.push(a[0]*e,a[1]*e,a[2]*e);ss.push(a[3],a[4],a[5],a[6]);aa.push(a[7])}
   const ex=ea.map((x,i)=>mix(x,eb[i],m));far=reach(pp,ss,ex);
@@ -270,7 +277,7 @@ function blend(a,b,t){const m=ez5(t),L=(u,v)=>u.map((x,i)=>mix(x,v[i],m)),pp=[],
 let lastS=null,from=null,bt=1;
 const fly=()=>{from=still?null:lastS;bt=from?0:1};
 function draw(dt){
-  let S=view==='home'?homeState(dt):innerState(dt);if(!P)return;
+  let S=view==='home'?homeState(dt):innerState(dt);if(!P){if(MOB)PH.still();return}
   const ease=1-Math.exp(-dt*5);sx+=(mx-sx)*ease;sy+=(my-sy)*ease;
   if(!S){put(cv,'visibility','hidden');lastS=null;return}
   if(bt<1){bt=Math.min(1,bt+dt/.95);S=blend(from,S,bt);if(bt>=1)from=null}
@@ -286,7 +293,7 @@ function render(S,dt,shot){
   const box=REACH*sc*H,n=Math.max(8,Math.min(side,Math.round(box*dpr*q))),px=n/box;
   const bx=Math.round(((C[0]+W/H)*H/2-box/2)*dpr)/dpr,by=Math.round(((1-C[1])*H/2-box/2)*dpr)/dpr;
   /* on scrolling pages the canvas is pinned to the page itself, so it never lags behind the scroll */
-  if(!shot)put(cv,'transform',`translate3d(${bx}px,${(by+S.top-(side-n)/px).toFixed(4)}px,0) scale(${(1/px).toFixed(6)})`);
+  if(!shot)put(cv,'transform',`translate3d(${bx}px,${(by+S.top-(side-n)/px).toFixed(4)}px,0) scale(${(CF/px).toFixed(6)})`);
   gl.uniformMatrix3fv(U.M,false,[c,s*e,s*d, 0,d,-e, -s,c*e,c*d]);gl.uniform3fv(U['P[0]'],S.pp);gl.uniform4fv(U['S[0]'],S.ss);gl.uniform2fv(U['A[0]'],S.aa.flatMap(a=>[Math.cos(a),Math.sin(a)]));
   gl.uniform3fv(U['Dp[0]'],[0,6,12].flatMap(i=>ex.slice(i,i+3)));gl.uniform3fv(U['Ds[0]'],[3,9,15].flatMap(i=>ex.slice(i,i+3)));fu('Gp',...ex.slice(18,21));fu('Gs',ex[21],ex[22],0);fu('mat',ex[23],ex[24]);fu('tint',...ex.slice(25,28));
   fu('res',n,H*px);fu('org',bx*2/H-W/H,1-(by+box)*2/H);fu('css',W,H);fu('C',...C);fu('sc',sc);fu('mo',sx1,sy1);
@@ -298,8 +305,8 @@ function render(S,dt,shot){
 
 /* one gesture, one screen. sp is the position in screens; a damped spring carries it, so a new
    gesture mid-flight just bends the motion toward the next screen */
-let sp=0,vel=0,idx=0,lit=0,drag=0,time=.3,mine=0;const LAST=7,dots=$('#dots');
-const names=[['开头','Start'],['想法','Approach'],['企业数据与 AI Agent POC','Data and AI agent POC'],['订单到开票自动化','Order-to-invoice automation'],['家庭记忆产品','Family memory app'],['Moodle Agent','Moodle Agent'],['建筑事务所网站','Architecture studio website'],['联系','Contact']];
+let sp=0,vel=0,idx=0,lit=0,drag=0,time=.3,mine=0;const LAST=6,dots=$('#dots');
+const names=[['开头','Start'],['想法','Approach'],['企业数据与 AI Agent POC','Data and AI agent POC'],['订单到开票自动化','Order-to-invoice automation'],['家庭记忆产品','Family memory app'],['建筑事务所网站','Architecture studio website'],['联系','Contact']];
 names.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.onclick=()=>to(i);dots.append(b)});
 function mark(){const en=document.body.classList.contains('en')?1:0;[...dots.children].forEach((b,i)=>{b.title=names[i][en];b.setAttribute('aria-label',names[i][en]);i===idx?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});dots.classList.toggle('lit',idx===2)}
 function move(){if(view!=='home')return;mine=Math.round(sp*H);scrollTo(0,sp*H)}
@@ -325,28 +332,29 @@ addEventListener('keydown',e=>{if(view!=='home'||e.ctrlKey||e.metaKey||e.altKey)
 addEventListener('scroll',()=>{if(view!=='home'){if(still)ask();return}if(Math.abs(scrollY-mine)>4){sp=scrollY/H;vel=0;to(Math.round(sp))}},{passive:true});
 arts.forEach((e,i)=>e.addEventListener('focusin',()=>{if(idx!==i+2)to(i+2)}));
 if('scrollRestoration'in history)history.scrollRestoration='manual';
-function loop(n){const raw=n-last,dt=Math.min(raw/1000||0,.05);last=n;T+=dt;
-  if(view==='home'){const goal=Math.max(-.02,Math.min(LAST+.02,idx+drag)),off=sp-goal;
+function glide(dt){if(view!=='home')return;const goal=Math.max(-.02,Math.min(LAST+.02,idx+drag)),off=sp-goal;
   if(off||vel){const w=2/time,x=Math.exp(-w*dt),z=(vel+w*off)*dt;vel=(vel-w*z)*x;sp=goal+(off+z)*x;if(Math.abs(sp-goal)<.0004&&Math.abs(vel)<.002){sp=goal;vel=0}move()}else if(Math.abs(scrollY-sp*H)>2)move()}
-  draw(dt);
+function loop(n){const raw=n-last,dt=Math.min(raw/1000||0,.05);last=n;T+=dt;glide(dt);draw(dt);
   /* learn the screen's own frame time, then count late frames */
   if(raw>2&&raw<100&&n>1500){beat=Math.min(beat*1.0005,Math.max(raw,6));((view==='home'?Math.abs(sp-Math.round(sp))>.03:bt<1)?moving:rest).see(raw>beat*1.45)}
   requestAnimationFrame(loop)}
 const ask=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw(0)})}};
-function boot(){size();
-  if(gl){const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
-   const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,'#version 300 es\nin vec2 v;void main(){gl_Position=vec4(v,0.,1.);}'));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,document.getElementById('fs').textContent));gl.linkProgram(p);
-   if(gl.getProgramParameter(p,gl.LINK_STATUS)){P=p;document.body.classList.add('gl');gl.useProgram(p);const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i).name;U[a]=gl.getUniformLocation(p,a)}
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'v');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);size();texts()}}
-  mark();if(still){start();ask()}else{if(P){for(let v=0;v<=7;v+=.5){sp=v;draw(0)}sp=0;lastS=null;gl.finish()}start();requestAnimationFrame(loop)}
+/* compile, then switch the page over to live glass */
+const program=src=>{const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!MOB&&!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+   const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,'#version 300 es\nin vec2 v;void main(){gl_Position=vec4(v,0.,1.);}'));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,src));gl.linkProgram(p);return p};
+const adopt=p=>{if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;P=p;document.body.classList.add('gl');gl.useProgram(p);const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i).name;U[a]=gl.getUniformLocation(p,a)}
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'v');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);return true};
+function boot(){size();if(gl&&adopt(program(document.getElementById('fs').textContent))){size();texts()}
+  mark();if(still){start();ask()}else{if(P){for(let v=0;v<=LAST;v+=.5){sp=v;draw(0)}sp=0;lastS=null;gl.finish()}start();requestAnimationFrame(loop)}
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();move();if(P)texts();relayout();ask()},120)})}
-addEventListener('DOMContentLoaded',()=>Promise.race([document.fonts.load('600 80px "Inter Tight"'),new Promise(r=>setTimeout(r,1800))]).catch(()=>{}).then(boot));
-document.fonts.ready.then(()=>setTimeout(()=>{if(P)texts();relayout();ask()},300));
+addEventListener('DOMContentLoaded',()=>MOB?PH.boot():Promise.race([document.fonts.load('600 80px "Inter Tight"'),new Promise(r=>setTimeout(r,1800))]).catch(()=>{}).then(boot));
+if(!MOB)document.fonts.ready.then(()=>setTimeout(()=>{if(P)texts();relayout();ask()},300));
 addEventListener('pointermove',e=>{if(still)return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
 function label(){const en=document.body.classList.contains('en'),b=document.getElementById('lang');b.textContent=en?'中文':'EN';b.setAttribute('aria-label',en?'切换到中文':'Switch to English')}label();
-document.getElementById('lang').onclick=()=>{const en=document.body.classList.toggle('en');document.documentElement.lang=en?'en':'zh-CN';try{localStorage.setItem('lang',en?'en':'zh')}catch{}history.replaceState(null,'',(en?'/':'/zh')+location.hash);label();mark();relayout();ask()};
+document.getElementById('lang').onclick=()=>{const en=document.body.classList.toggle('en');document.documentElement.lang=en?'en':'zh-CN';try{localStorage.setItem('lang',en?'en':'zh')}catch{}history.replaceState(null,'',(en?'/':'/zh')+location.search+location.hash);label();mark();relayout();ask()};
 </script>
 <script src="/site/forms.js"></script>
 <script src="/site/inner.js"></script>
+<script src="/site/mobile.js"></script>
 </body>
 </html>
