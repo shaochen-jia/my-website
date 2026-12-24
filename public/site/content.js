@@ -76,18 +76,27 @@ const CASES=[
    [['不需要持有的，就别持有。','If you need not hold it, don’t.'],['登录在学校自己的页面里完成，工具全程看不到密码。没有服务器，没有账号，没有埋点。','Sign-in happens on the university’s own page. The tool never sees a password. No server, no account, no tracking.']],
    [['失败也要说清楚。','Say why it failed.'],['每次跳过都写明原因，以及等一等有没有用。好几个 bug 就是这样被发现的。','Every skip gives its reason, and whether waiting will help. That is how several bugs were found.']]]},
   {k:'end',t:['要消灭的是任务，<br>不是点击。','Remove the chore,<br>not the clicks.'],links:[[['获取应用','Get the app'],['/zh/moodle-downloader','/moodle-downloader']],[['在 GitHub 上看源码','Source on GitHub'],'https://github.com/shaochen-jia/Moodle-Agent']]}]},
-{id:'this-site',group:'project',kind:['个人项目','Personal project'],form:'ring',cols:'#f7f7fa,#e3e9ff,#ffe6f1',num:'60fps',
+{id:'this-site',group:'project',kind:['个人项目','Personal project'],form:'ring',cols:'#f7f7fa,#e3e9ff,#ffe6f1',num:'SEO',
  title:['这个网站','This website'],
- line:['一块玻璃，在每个页面变成不同的形状。','One piece of glass that takes a new shape on every page.'],
- numNote:['集成显卡上的目标帧率','target on integrated graphics'],
+ line:['搜得到，也记得住。','Easy to find. Hard to forget.'],
+ numNote:['搜索引擎优化','search engine optimisation'],
  role:['产品与设计决策','Product and design decisions'],org:['和 Claude 协作完成','Built together with Claude'],time:['2026.06 至今','Jun 2026 to now'],where:['WebGL','WebGL'],
  body:[
-  {k:'lead',t:['招聘的人不会细读网站，他们会看简历。所以这里只有一个任务：让你记住我。','Recruiters read the résumé, not the website. So this has one job: be remembered.']},
-  {k:'points',items:[
+  {k:'lead',t:['招聘的人不会细读网站，他们会看简历。所以这里只做两件事：搜得到，记得住。','Recruiters read the résumé, not the website. So this has two jobs: be found, and be remembered.']},
+  {k:'stats',items:[['#1',['Google 和 Bing 搜“贾少宸”的名次，2026.12.24','place for my Chinese name on Google and Bing, 24 Dec 2026']],['28',['个页面，各有自己的网址','pages, each with its own address']],['2',['种语言，每页只说一种','languages, one per page']]]},
+  {k:'points',h:['SEO','SEO'],items:[
+   [['搜索引擎不看动画。','Search engines skip the show.'],['画面再好看，它也只读文字。所以每一页都由服务器先写好正文、标题和描述，再交给动效。','However good it looks, they only read words. So the server writes each page’s text, title and description first. Motion comes after.']],
+   [['一页只说一种语言。','One language per page.'],['中英文曾经挤在同一段搜索描述里。现在每页只发一种，另一种等你切换时才出现。','Search results once mixed Chinese and English in one line. Now each page sends one, and the other arrives when you switch.']],
+   [['告诉它，我是谁。','Tell it who I am.'],['用结构化数据写明姓名、学校和主页，再提交站点地图。当天，Google 就换上了新标题。','Structured data states my name, university and profiles, and a sitemap lists every page. Google showed the new title the same day.']]]},
+  {k:'points',h:['多端适配','Every screen'],items:[
+   [['手机不是缩小的电脑。','A phone is not a small laptop.'],['手机有单独一套排版和画质。先显示静态图，玻璃准备好了再接上，不让人等。','Phones get their own layout and image quality. A still picture shows first, and the live glass takes over once it is ready.']],
+   [['跑不动，就降一档。','Too slow? Step down.'],['标准、省电、静态，三档自动切换。再旧的手机，也能看完全部内容。','Standard, saver and still, chosen automatically. Even an old phone gets all of the content.']],
+   [['改手机，不碰电脑。','Fix the phone, leave the desktop.'],['每次改动，都拿 35 张电脑截图逐像素比对，确认没有误伤。','After each change, 35 desktop screenshots are compared pixel by pixel to catch side effects.']]]},
+  {k:'bars',rows:[[['一帧的时间上限','Time allowed per frame'],16.7,['16.7 毫秒','16.7 ms']],[['最重的一屏','Heaviest scene'],12.8,['约 13 毫秒','~13 ms']],[['多数画面','Most scenes'],8,['8 毫秒以内','under 8 ms']]],s:['在一台 Intel 集成显卡的笔记本上实测。','Measured on a laptop with Intel integrated graphics.']},
+  {k:'points',h:['设计思路','Design thinking'],items:[
    [['推翻了两版。','Two versions thrown away.'],['第一版太淡，第二版的霓虹粒子太土。最后定下来的原则是：画面干净，动效高级。','The first was too pale, the second too neon. The rule that stayed: quiet screens, serious motion.']],
    [['滚一下，走一屏。','One scroll, one screen.'],['自由滚动会让人停在难看的中间状态。牺牲一点自由，换来每次停下都是完整画面。','Free scrolling left people between scenes. A little less freedom means every stop is a finished picture.']],
    [['画质只降不升。','Quality that only went down.'],['为了流畅，程序会自动降低清晰度，却忘了升回来，越看越糊。找到原因后，改成能自己恢复。','To stay smooth, it lowered sharpness and never raised it again. Once found, it learned to recover.']]]},
-  {k:'bars',rows:[[['一帧的时间上限','Time allowed per frame'],16.7,['16.7 毫秒','16.7 ms']],[['最重的一屏','Heaviest scene'],12.8,['约 13 毫秒','~13 ms']],[['多数画面','Most scenes'],8,['8 毫秒以内','under 8 ms']]],s:['在一台 Intel 集成显卡的笔记本上实测。','Measured on a laptop with Intel integrated graphics.']},
   {k:'end',t:['看完特效，<br>再看看项目。','Seen the glass.<br>Now see the work.']}]},
 {id:'shopcli',group:'project',kind:['课程项目','Course project'],form:'tiers',cols:'#eefafc,#bfe8f2,#cdd8ff',num:'18',
  title:['ShopCLI 系统设计','ShopCLI system design'],
