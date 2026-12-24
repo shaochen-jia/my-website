@@ -76,12 +76,12 @@ function loop(n){requestAnimationFrame(loop);
   if(g.i===0){floor.n++;if(late)floor.bad++;if(floor.n>=40){if(floor.bad>13&&FORCE===undefined)fall(tier-1);floor={n:0,bad:0}}}
   g.see(late)}
 
-function boot(){size();letter(0,scenes[0]);size();T=1;mark();start();if(view==='home')still_();requestAnimationFrame(loop);
+function boot(){unveil();size();letter(0,scenes[0]);size();T=1;mark();start();if(view==='home')still_();requestAnimationFrame(loop);
   document.fonts.load('600 80px "Inter Tight"').then(()=>{base();size();texts();relayout()}).catch(()=>{});
   let rt,w=W,h=innerHeight;const again=()=>{clearTimeout(rt);rt=setTimeout(()=>{const nw=root.clientWidth,nh=innerHeight;
     /* a toolbar sliding away while reading is not a new layout */
     if(nw===w&&(view!=='home'||nh===h))return;w=nw;h=nh;size();base();size();move();texts();relayout()},140)};
-  addEventListener('resize',again);addEventListener('hashchange',()=>{h=0;again()});if(testing)panel()}
+  addEventListener('resize',again);addEventListener('routed',()=>{h=0;again()});if(testing)panel()}
 
 /* ---- in-app browsers */
 root.classList.add(inApp?'wx':'web');

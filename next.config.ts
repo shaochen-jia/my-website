@@ -58,23 +58,7 @@ const securityHeaders = [
   { key: "Content-Security-Policy",   value: ContentSecurityPolicy },
 ];
 
-// Addresses from the previous site, which are on résumés and in search results.
-const moved: [string, string][] = [
-  ["/work/order-reporting", "order"],
-  ["/work/moodle-downloader", "moodle"],
-  ["/writing", "writing"],
-  ["/writing/your-agent-probably-isnt-an-agent", "agent-or-not"],
-  ["/writing/what-one-lecture-recording-costs", "lecture-cost"],
-  ["/writing/a-failure-state-nobody-could-reach", "dead-state"],
-];
-
 const nextConfig: NextConfig = {
-  async redirects() {
-    return moved.flatMap(([source, page]) => [
-      { source, destination: `/#${page}`, permanent: false },
-      { source: `/zh${source}`, destination: `/zh#${page}`, permanent: false },
-    ]);
-  },
   async headers() {
     return [
       {

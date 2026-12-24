@@ -10,7 +10,7 @@ const CASES=[
   {k:'lead',t:['客户不会为一场演示买单。两周里，要让他们看到自己的数据真的跑起来。','Nobody buys a demo. In two weeks, the client had to see their own data working.']},
   {k:'stats',items:[['2',['个核心经营场景','core business scenarios']],['30+',['张业务表被逐一探查','business tables examined']],['400+',['个字段理清含义','fields understood']],['8',['个前置数据问题闭环','upstream data issues closed']]]},
   {k:'points',items:[
-   [['先说好，怎样算成功。','Agree what success means.'],['协助需求访谈，把验收口径变成可以量化的数字，再拆成 WBS 子任务。需求变了，先评估影响再动手。','Helped run the interviews, turned acceptance into measurable numbers, then split the work into tasks. When scope moved, impact came first.']],
+   [['先说好，怎样算成功。','Agree what success means.'],['协助需求访谈，把验收口径变成可以量化的数字，再拆成 WBS 子任务。需求变了，先评估影响再动手。','Helped run the interviews, turned acceptance into measurable numbers, then split the work into WBS tasks. When scope moved, impact came first.']],
    [['让智能体听懂业务。','Teach the agent the business.'],['主导核心业务与治理实体的语义建模，并绑定到真实数据。参与构建的两套本体共 56 个实体、449 个属性、192 个动作。','Led semantic modelling of the core business and governance entities, bound to live data. The two ontologies I worked on hold 56 entities, 449 properties and 192 actions.']],
    [['不轻信它的回答。','Do not take its word for it.'],['自己写 SQL，从时间、口径、版本、来源四个角度交叉核验。推动修正 10 处偏差，回归验证后沉淀成标准模板。','Checked its answers with my own SQL on time, definition, version and source. Ten deviations fixed, retested, and turned into a standard template.']]]},
   {k:'grid',total:12,fill:9,num:'9 / 12',t:['12 个异常，9 个直接修好。','Twelve faults. Nine fixed directly.'],s:['其余 3 个用兜底方案规避，或转给产品优化。每一个都归因到调度依赖、权限、元数据或数据质量。','The other three were worked around or passed to the product team. Each was traced to scheduling, permissions, metadata or data quality.']},
@@ -42,11 +42,11 @@ const CASES=[
  role:['产品经理实习生','Product manager intern'],org:['建筑设计事务所','Architecture studio'],time:['2025.03 至 2025.06','Mar to Jun 2025'],where:['墨尔本','Melbourne'],
  body:[
   {k:'lead',t:['客户说想要“有感觉”的网站。我的工作，是把感觉变成能验收的清单。','The client wanted a site with feeling. My job was to turn feeling into a list you can test.']},
-  {k:'steps',items:[['45+',['项功能需求','feature requirements']],['8',['个核心 Epic','epics']],['90+',['个用户故事','user stories']],['160+',['个测试用例','test cases']]],s:['一层层拆下去，每个想法最后都有对应的测试。','Broken down step by step, until every idea had a test.']},
+  {k:'steps',items:[['45+',['项功能需求','feature requirements']],['8',['个需求模块','epics']],['90+',['个用户故事','user stories']],['160+',['个测试用例','test cases']]],s:['一层层拆下去，每个想法最后都有对应的测试。','Broken down step by step, until every idea had a test.']},
   {k:'points',items:[
    [['每周两次，给客户看真东西。','Show real work twice a week.'],['五人小组协作，用 Gantt 图定里程碑。每次汇报收回来的意见，当周就进入下一轮迭代。','A team of five with milestones on a Gantt chart. Feedback from each session went straight into the next round.']],
    [['搜得到，才算上线。','Launched means findable.'],['除了功能，还单独整理了 8 项 SEO 需求，目标是客户搜相关关键词时能找到这家公司。','Eight SEO requirements sat beside the features, so people searching for this kind of work could find the studio.']],
-   [['客户自己就能改。','The client can change it.'],['搭了可视化的内容管理系统，增删页面不用碰代码。两份手册近万字，并给多位用户做了培训。','A visual content system means no code for page edits. Two manuals and hands-on training came with it.']]]},
+   [['客户自己就能改。','The client can change it.'],['搭了可视化的内容管理系统，增删页面不用碰代码。两份手册近万字，并给多位用户做了培训。','A visual content system means no code for page edits. Two manuals, close to ten thousand words, came with it, plus training for several users.']]]},
   {k:'end',t:['上线，<br>然后放手。','Launch it.<br>Then let go.']}]},
 {id:'family',group:'intern',form:'bars',cols:'#fff3e8,#ffd3bd,#ffd0e2',num:'7.89%',size:'wide',
  title:['家庭记忆产品','Family memory app'],
