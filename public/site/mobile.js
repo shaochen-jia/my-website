@@ -58,12 +58,24 @@ function fall(t){tier=t;store('tier',t);levels();
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();P=null;ready=false;tex.length=0;phase='lost';root.classList.remove('glass');put(cv,'visibility','hidden')});
 cv.addEventListener('webglcontextrestored',()=>{if(tier)phase='wait'});
 
+/* ---- no mouse here, so the glass turns by itself, along the path a slow hand would draw.
+   SIDE and TILT run from 0 to 1, the edge of the screen for a mouse. LAP is one sway there and back, in seconds.
+   A finger on the screen takes over, and the sway picks up again once it lifts */
+const SIDE=.9,TILT=.75,LAP=5.5;let way=0,ramp=0,held=false;
+function lean(dt){if(!ready||still)return;ramp=Math.min(1,ramp+dt/1.5);way+=dt*6.2832/LAP;if(held)return;
+  const a=ez(ramp);mx=Math.sin(way)*SIDE*a;my=Math.sin(way*.73+.6)*TILT*a}
+/* a plain ball looks the same from every side, so on phones small drops circle the last one, melting in and out */
+F.drop.k=.3;F.drop.q=t=>{const a=ez(ramp),b=(r,i,s,z)=>{const w=t*1.1+i*2.1,d=r*a*(.8+.2*Math.sin(t*.9+i*1.7));return[Math.cos(w)*d,Math.sin(w)*d*.9,Math.sin(w*.7+i)*z*a,0,0,0,s,0]};
+  return[[0,0,0,0,0,0,.78-.2*a,0],b(.74,0,.2,.25),b(.78,1,.14,.3),b(.7,2,.17,.2)]};
+addEventListener('touchstart',()=>{held=true},{passive:true});
+for(const k of['touchend','touchcancel'])addEventListener(k,e=>{held=e.touches.length>0},{passive:true});
+
 /* ---- frames */
 function loop(n){requestAnimationFrame(loop);
   const y=scrollY,calm=y===ly&&bt>=1&&born>=1&&(view!=='home'||(sp===idx&&!vel&&!drag&&(idx!==1||lit>=1))),slow=calm||tier===1,gap=n-last;
   if(rafs.length<24)rafs.push(n);
   if(slow&&gap<28)return;
-  last=n;const dt=Math.min(gap/1000||0,.05);T+=dt;ly=y;glide(dt);draw(dt);
+  last=n;const dt=Math.min(gap/1000||0,.05);T+=dt;ly=y;lean(dt);glide(dt);draw(dt);
   if(!info.shown)info.shown=performance.now();
   if(tier&&!ready&&phase!=='off'&&phase!=='lost'&&rafs.length>=12&&(calm||phase==='compile')){
     if(phase==='wait'){const g=rafs.slice(1).map((v,i)=>v-rafs[i]).sort((a,b)=>a-b);beat0=Math.max(16.7,g[g.length>>1]);if(beat0>26&&beat0<40&&tier>1&&FORCE===undefined)fall(1)} /* battery saver holds the whole browser at 30 */
