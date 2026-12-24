@@ -94,7 +94,7 @@ nav a{text-decoration:none}nav .me{margin-right:auto;font-weight:600;font-size:1
 .links a{color:#0066cc;text-decoration:none}.links a:hover{text-decoration:underline}
 .edu{font-size:14px;color:var(--mut)}
 </style>
-<section id="h-contact"><div class="in"><div class="say"><h2><span data-zh>一起做点什么。</span><span data-en>Let’s make something.</span></h2><div class="links"><a href="mailto:kevjia476@gmail.com">kevjia476@gmail.com</a><a href="https://www.linkedin.com/in/shaochen-jia-394b04311/">LinkedIn</a><a href="https://github.com/shaochen-jia">GitHub</a></div><p class="edu"><span data-zh>莫纳什大学，Master of Cyber Security，2026 至 2027<br>信息技术学士，商业信息系统，2023 至 2025，Distinction</span><span data-en>Monash University, Master of Cyber Security, 2026 to 2027<br>Bachelor of IT, Business Information Systems, 2023 to 2025, Distinction</span></p></div></div></section>
+<section id="h-contact"><div class="in"><div class="say"><h2><span data-zh>一起做点什么。</span><span data-en>Let’s make something.</span></h2><div class="links"><a href="mailto:kevjia476@gmail.com">kevjia476@gmail.com</a><a href="https://www.linkedin.com/in/shaochen-jia-394b04311/">LinkedIn</a><a href="https://github.com/shaochen-jia">GitHub</a></div><p class="edu"><span data-zh>莫纳什大学，网络安全硕士，2026 至 2027<br>信息技术学士（商业信息系统），2023 至 2025<br>平均成绩：优秀，澳大利亚大学第二高的成绩等级</span><span data-en>Monash University, Master of Cyber Security, 2026 to 2027<br>Bachelor of IT (Business Information Systems), 2023 to 2025<br>Average: Distinction, the second-highest grade in Australia</span></p></div></div></section>
 </main>
 <main id="inner" hidden></main><div id="probe" aria-hidden="true"></div>
 
@@ -218,7 +218,7 @@ const beside=(right,near)=>{const a=W/H;if(MOB&&H<600)return W<760&&a<1?[0,0,Mat
 const place=i=>{const m=W<760,a=W/H;
  if(i==0)return O;
  if(i==1)return[0,MOB&&H<480?.26:.42,m?Math.min(a*.6,MOB?.38:9):MOB&&H<480?.3:.36];
- if(i==6)return[0,m?.3:.36,m?Math.min(a*.6,MOB?.38:9):MOB&&H<480?.36:.44];
+ if(i==6&&MOB&&m&&a<1)return[0,H<600?.52:.4,Math.min(a*.6,H<600?.24:H<700?.29:.35)];if(i==6)return[0,m?.3:.36,m?Math.min(a*.6,MOB?.38:9):MOB&&H<480?.36:.44];
  return beside(i%2===1)};
 let O=[0,.09,.34],W=innerWidth,H=innerHeight,side=1,dpr=1,U={},tex=[],P,top0=[],anc=[];
 const REACH=1.56;let LV=[.7,.85,1,1.25,1.5,1.8];

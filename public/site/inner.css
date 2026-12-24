@@ -146,3 +146,5 @@ body.leaving #inner>*{opacity:0}
  .mob .state{font-size:26px;bottom:7vh}.mob #h-contact .say{bottom:4vh}.mob #h-contact h2{font-size:32px}.mob .links{margin:8px 0 10px;font-size:16px}.mob .edu{font-size:12px}
  .mob .back{top:68px}.mob .hero.r .back{left:var(--pad)}
 }
+@media (max-width:420px){.mob nav{gap:15px;padding:0 18px}.mob nav a,.mob #lang{font-size:14px}.mob #h-contact .links{gap:8px 20px;font-size:16px;margin:14px 0 18px}.mob .edu{font-size:12px}}
+@media (max-width:380px){.mob nav{gap:11px;padding:0 14px}.mob nav a,.mob #lang{font-size:13px}.mob #h-contact h2{font-size:32px}}
