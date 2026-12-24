@@ -243,7 +243,7 @@ function letter(i,s){const c=document.createElement('canvas');const z=MOB?1.5:Ma
   if(b){const keep=s.style.transform;s.style.transform='none';const r=document.createRange();r.selectNodeContents(b);const t=r.getBoundingClientRect(),o=s.getBoundingClientRect(),g=getComputedStyle(b);x.font=`${g.fontWeight} ${g.fontSize} ${g.fontFamily}`;if('letterSpacing'in x)x.letterSpacing=g.letterSpacing;x.textBaseline='alphabetic';const m=x.measureText(b.textContent),fs=parseFloat(g.fontSize);
    const asc=m.fontBoundingBoxAscent||fs*.95,des=m.fontBoundingBoxDescent||fs*.25,y=(t.top+t.bottom)/2-o.top+(asc-des)/2;
    b.childNodes.forEach(n=>{r.selectNodeContents(n);const z=r.getBoundingClientRect();if(n.nodeType===3)x.fillText(n.data,z.left-o.left,y);
-    else O=[((z.left+z.right-parseFloat(g.letterSpacing))/2-o.left)/H*2-W/H,1-(y-fs*.265)/H*2,fs*.56/(.915*H/2)]});s.style.transform=keep}
+    else O=[((z.left+z.right-parseFloat(g.letterSpacing))/2-o.left)/H*2-W/H,1-(y-fs*.265)/H*2,fs*(MOB?.45:.56)/(.915*H/2)]});s.style.transform=keep}
   if(!P)return;tex[i]=tex[i]||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,gl.RED,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
   for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)}
 let homeStale=false;

@@ -63,7 +63,11 @@ cv.addEventListener('webglcontextrestored',()=>{if(tier)phase='wait'});
    A finger on the screen takes over, and the sway picks up again once it lifts */
 const SIDE=.9,TILT=.75,LAP=5.5;let way=0,ramp=0,held=false;
 function lean(dt){if(!ready||still)return;ramp=Math.min(1,ramp+dt/1.5);way+=dt*6.2832/LAP;if(held)return;
-  const a=ez(ramp);mx=Math.sin(way)*SIDE*a;my=Math.sin(way*.73+.6)*TILT*a}
+  const a=ez(ramp),o=view==='home'?cl(1-shown*1.6):0,w=Math.sin(way);
+  /* on the first screen it stands in for the o of the name: it faces the reader, turns to each side and comes back to rest there.
+     The second terms cancel the drift that every shape has */
+  mx=mix(w*SIDE*a,(w*w*w*.8*a-Math.sin(T*.35)*.22)/.8,o);my=mix(Math.sin(way*.73+.6)*TILT*a,-Math.sin(T*.5)*.08/.45,o)}
+F.ring.rx=F.ring.ry=0;
 /* a plain ball looks the same from every side, so on phones small drops circle the last one, melting in and out */
 F.drop.k=.3;F.drop.q=t=>{const a=ez(ramp),b=(r,i,s,z)=>{const w=t*1.1+i*2.1,d=r*a*(.8+.2*Math.sin(t*.9+i*1.7));return[Math.cos(w)*d,Math.sin(w)*d*.9,Math.sin(w*.7+i)*z*a,0,0,0,s,0]};
   return[[0,0,0,0,0,0,.78-.2*a,0],b(.74,0,.2,.25),b(.78,1,.14,.3),b(.7,2,.17,.2)]};

@@ -18,6 +18,8 @@ with sync_playwright() as p:
     def save(name, a):
         im = Image.open(io.BytesIO(base64.b64decode(pg.evaluate(JS, a).split(",")[1]))).convert("RGBA")
         im.save(f"public/site/still/{name}.webp", quality=76, method=6, alpha_quality=90)
+    # phones open with the ring facing the reader; the numbers cancel the drift in a drawn picture (t = 1), and size it as phones do
+    pg.evaluate("F.ring.rx=-Math.sin(.5)*.08;F.ring.ry=-Math.sin(.35)*.22;O[2]*=.45/.56")
     for i in range(pg.evaluate("LAST") + 1): save(f"home-{i}", ["home", i, ""])
     def go(h): pg.evaluate("h=>{location.hash=h}", h); pg.wait_for_timeout(1200); pg.evaluate("side=cv.width=cv.height=900")
     ids = pg.evaluate("CASES.map(c=>c.id)")
