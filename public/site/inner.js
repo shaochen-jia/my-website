@@ -96,4 +96,6 @@ addEventListener('scroll',()=>{if(view==='work'&&Math.abs(scrollY-(V.__y||0))>H*
 document.documentElement.classList.toggle('paged',!document.body.classList.contains('inner'));
 /* the server sends an inner page ready to read. Setting up measures the home screen first, then shows the page again */
 function unveil(){if(!document.body.classList.contains('inner'))return;document.body.classList.remove('inner');document.documentElement.classList.add('paged');$('#home').hidden=false;V.hidden=true}
+/* before the first change of language, bring in the other one */
+function both(){if(BOTH)return;BOTH=true;bilingual();if(view==='home')return;const y=scrollY;V.innerHTML=innerHTMLOf(view);V.querySelectorAll('[data-count],.see').forEach(e=>seen.observe(e));hover=-1;active=-1;scrollTo(0,y)}
 function start(){const h=here();if(h!=='home')show(h,false);else name();if(SLUG[h]&&location.hash)readdress();relink()}

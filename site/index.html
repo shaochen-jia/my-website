@@ -192,8 +192,11 @@ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const cols=panels.map(p=>{const c=p.dataset.c.split(',');['a','b','c'].forEach((k,i)=>p.style.setProperty('--'+k,c[i]));return c.map(hex)});
 
 /* statement: characters darken with scroll */
-document.querySelectorAll('.state>span').forEach(s=>[...s.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();for(const ch of n.data){const i=document.createElement('i');i.textContent=ch;f.append(i)}n.replaceWith(f)}));
-const words=[...document.querySelectorAll('.state>span')].map(s=>[...s.querySelectorAll('i')]);
+let words;
+const split=()=>{document.querySelectorAll('.state>span').forEach(s=>[...s.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();for(const ch of n.data){const i=document.createElement('i');i.textContent=ch;f.append(i)}n.replaceWith(f)}));words=[...document.querySelectorAll('.state>span')].map(s=>[...s.querySelectorAll('i')])};
+/* the server sends one language; the other sits in data-other until it is wanted */
+function bilingual(){document.querySelectorAll('[data-other]').forEach(e=>{const zh=e.hasAttribute('data-zh'),o=document.createElement('span');o.setAttribute(zh?'data-en':'data-zh','');o.innerHTML=e.dataset.other;e.removeAttribute('data-other');zh?e.after(o):e.before(o)});split()}
+if(document.querySelector(document.body.classList.contains('en')?'[data-zh][data-other]':'[data-en][data-other]'))bilingual();else split();
 
 /* pieces: [x,y,z, halfX,halfY,halfZ, radius, turn] per form; the home screen uses nine of the twelve */
 const nine=f=>[...Array(9)].map((_,i)=>f(i)),ring=(i,R)=>{const a=i/9*6.2832+.3;return[Math.cos(a)*R,Math.sin(a)*R,0]};
@@ -351,7 +354,7 @@ addEventListener('DOMContentLoaded',()=>MOB?PH.boot():Promise.race([document.fon
 if(!MOB)document.fonts.ready.then(()=>setTimeout(()=>{if(P)texts();relayout();ask()},300));
 addEventListener('pointermove',e=>{if(still)return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
 function label(){const en=document.body.classList.contains('en'),b=document.getElementById('lang');b.textContent=en?'中文':'EN';b.setAttribute('aria-label',en?'切换到中文':'Switch to English')}label();
-document.getElementById('lang').onclick=()=>{const en=document.body.classList.toggle('en');document.documentElement.lang=en?'en':'zh-CN';try{localStorage.setItem('lang',en?'en':'zh')}catch{}readdress();label();mark();relayout();ask()};
+document.getElementById('lang').onclick=()=>{both();const en=document.body.classList.toggle('en');document.documentElement.lang=en?'en':'zh-CN';try{localStorage.setItem('lang',en?'en':'zh')}catch{}readdress();label();mark();relayout();ask()};
 </script>
 <script src="/site/forms.js"></script>
 <script src="/site/pages.js"></script>

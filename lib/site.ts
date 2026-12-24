@@ -28,8 +28,7 @@ function load(): Site {
   const src = ["content.js", "articles.js", "forms.js", "pages.js"].map((f) => read("public", "site", f)).join("\n");
   return vm.runInContext(
     `let L=0;const lang=()=>L;${src}
-    /* one language per page here; the browser puts both in */
-    T2=p=>p[L];PROSE=a=>'<div class="prose">'+prose(L?a.md:a.zmd)+'</div>';BLOCK.lead=b=>'<section class="blk"><p class="lead">'+b.t[L]+'</p></section>';
+    BLOCK.lead=b=>'<section class="blk"><p class="lead">'+b.t[L]+'</p></section>';
     ({slugs:SLUG,title:titleOf,path:pathOf,written:id=>ART[id]?ART[id].date.replace('.','-'):null,body:(id,l)=>{L=l;return innerHTMLOf(id)},
       about:(id,l)=>{const c=CASE[id],a=ART[id],t=p=>p[l];if(a)return l?a.dek:a.zdek;if(!c)return null;
         return l?t(c.line)+' '+[c.role,c.org,c.time].map(t).join(', ')+'.':t(c.line)+[c.role,c.org,c.time].map(t).join('，')+'。'}})`,
@@ -52,7 +51,7 @@ const INTRO: Record<string, Pair> = {
   ],
 };
 
-const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** Who this is, for search engines. Only facts the pages already show. */
 function facts(site: Site, id: string, l: number, url: string, title: string, about: string) {
@@ -122,7 +121,11 @@ export function sitePage(segments: string[]): Response {
     `<meta name="twitter:card" content="summary_large_image">`,
     `<script type="application/ld+json">${facts(site, id, l, alt.canonical, site.title(id, l), about)}</script>`,
   ].join("\n");
+  // Only this page's language is sent. The other waits in an attribute for the language button.
+  const pair = /<span data-zh>((?:(?!<\/span>)[\s\S])*)<\/span><span data-en>((?:(?!<\/span>)[\s\S])*)<\/span>/g;
   const html = read("site", "index.html")
+    .replace(pair, (_, zh: string, en: string) =>
+      l ? `<span data-en data-other="${attr(zh)}">${en}</span>` : `<span data-zh data-other="${attr(en)}">${zh}</span>`)
     .replace("{{LANG}}", lang === "zh" ? "zh-CN" : "en")
     .replace("{{BODY}}", [lang === "en" && "en", inner && "inner"].filter(Boolean).join(" "))
     .replace("{{HIDE_HOME}}", inner ? " hidden" : "")
