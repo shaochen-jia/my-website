@@ -18,6 +18,8 @@ type Site = {
   path: (id: string, l: number) => string;
   body: (id: string, l: number) => string;
   about: (id: string, l: number) => string | null;
+  /** An essay's month, `2026-08`. Null for anything else. */
+  written: (id: string) => string | null;
 };
 
 /** The same files the browser runs, minus anything that draws. */
@@ -28,7 +30,7 @@ function load(): Site {
     `let L=0;const lang=()=>L;${src}
     /* one language per page here; the browser puts both in */
     T2=p=>p[L];PROSE=a=>'<div class="prose">'+prose(L?a.md:a.zmd)+'</div>';BLOCK.lead=b=>'<section class="blk"><p class="lead">'+b.t[L]+'</p></section>';
-    ({slugs:SLUG,title:titleOf,path:pathOf,body:(id,l)=>{L=l;return innerHTMLOf(id)},
+    ({slugs:SLUG,title:titleOf,path:pathOf,written:id=>ART[id]?ART[id].date.replace('.','-'):null,body:(id,l)=>{L=l;return innerHTMLOf(id)},
       about:(id,l)=>{const c=CASE[id],a=ART[id],t=p=>p[l];if(a)return l?a.dek:a.zdek;if(!c)return null;
         return l?t(c.line)+' '+[c.role,c.org,c.time].map(t).join(', ')+'.':t(c.line)+[c.role,c.org,c.time].map(t).join('，')+'。'}})`,
     ctx,
@@ -52,6 +54,35 @@ const INTRO: Record<string, Pair> = {
 
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+/** Who this is, for search engines. Only facts the pages already show. */
+function facts(site: Site, id: string, l: number, url: string, title: string, about: string) {
+  const zh = l === 0;
+  const person = {
+    "@type": "Person",
+    "@id": `${SITE}/#person`,
+    name: zh ? "贾少宸" : "Shaochen Jia",
+    alternateName: zh ? "Shaochen Jia" : "贾少宸",
+    givenName: "Shaochen",
+    familyName: "Jia",
+    url: SITE,
+    description: INTRO.home[l],
+    affiliation: { "@type": "CollegeOrUniversity", name: zh ? "莫纳什大学" : "Monash University", url: "https://www.monash.edu" },
+    sameAs: ["https://www.linkedin.com/in/shaochen-jia-394b04311/", "https://github.com/shaochen-jia"],
+  };
+  const written = site.written(id);
+  const page = {
+    "@type": written ? "BlogPosting" : id === "home" ? "ProfilePage" : "WebPage",
+    "@id": url,
+    url,
+    [written ? "headline" : "name"]: title,
+    description: about,
+    inLanguage: zh ? "zh-CN" : "en",
+    ...(written ? { datePublished: written, author: { "@id": person["@id"] }, image: `${SITE}/share-${zh ? "zh" : "en"}.png` } : {}),
+    ...(id === "home" ? { mainEntity: { "@id": person["@id"] } } : {}),
+  };
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [person, page] }).replace(/</g, "\\u003c");
+}
+
 /** Every address: `[]` is English home, `["zh","work","shopcli"]` a Chinese case. */
 export function sitePaths(): string[][] {
   const pages = ["/", ...Object.values(load().slugs)];
@@ -67,8 +98,10 @@ export function sitePage(segments: string[]): Response {
   if (!id) return new Response("Not found", { status: 404 });
   const inner = id !== "home";
   const title = attr(site.title(id, l));
-  const description = attr((INTRO[id]?.[l] ?? site.about(id, l) ?? "").replace(/<br>/g, ""));
+  const about = (INTRO[id]?.[l] ?? site.about(id, l) ?? "").replace(/<br>/g, "");
+  const description = attr(about);
   const alt = alternates(lang, root);
+  const share = `${SITE}/share-${lang}.png`;
   const meta = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
@@ -81,7 +114,13 @@ export function sitePage(segments: string[]): Response {
     `<meta property="og:site_name" content="${lang === "zh" ? "贾少宸" : "Shaochen Jia"}">`,
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
-    `<meta property="og:url" content="${SITE}${root === "/" && lang === "en" ? "" : site.path(id, l)}">`,
+    `<meta property="og:url" content="${alt.canonical}">`,
+    `<meta property="og:image" content="${share}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="${lang === "zh" ? "贾少宸，产品与 FDE" : "Shaochen Jia, product and forward deployed engineering"}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<script type="application/ld+json">${facts(site, id, l, alt.canonical, site.title(id, l), about)}</script>`,
   ].join("\n");
   const html = read("site", "index.html")
     .replace("{{LANG}}", lang === "zh" ? "zh-CN" : "en")
